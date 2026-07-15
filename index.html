@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HORIZONS · Foster Care and Aged Out Youth Wellbeing Initiative</title>
+<meta name="description" content="HORIZONS is an interdisciplinary University of Miami initiative on the wellbeing of children in foster care and youth aging out of care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ground:#131a2c; --ground-2:#0f1524; --ink:#EFE8D8; --ink-soft:#B7BFD2; --ink-dim:#7d879e;
+    --line:rgba(239,232,216,.12); --card:rgba(255,255,255,.028); --hot:#F3EAD0;
+    --green:#2f8f63; --green-deep:#005030; --orange:#F47321;
+    --safety:#E8A15A; --perm:#6FC7A0; --well:#EAD6A0; --sys:#C0A0E0;
+    --cA:#4FD1C5; --cB:#F0898B; --cC:#88CE7C; --cD:#E96A6A; --cE:#7FB3F0; --cF:#B79BE6; --cG:#E6B24A; --cH:#E8935A; --cI:#E689C0;
+  }
+  *{box-sizing:border-box} html{scroll-behavior:smooth} html,body{margin:0;padding:0}
+  body{background:var(--ground);color:var(--ink);font-family:"Space Grotesk",system-ui,sans-serif;-webkit-font-smoothing:antialiased;line-height:1.6}
+  a{color:inherit}
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;font-weight:600;letter-spacing:-.01em;line-height:1.08}
+  .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--cA);font-weight:600}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  section{padding:84px 0;border-top:1px solid var(--line)}
+  section > .wrap > .eyebrow{margin:0 0 14px}
+  .lead{color:var(--ink-soft);font-size:clamp(15px,1.6vw,18px);max-width:64ch}
+  /* nav */
+  nav.top{position:sticky;top:0;z-index:50;background:rgba(15,21,36,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+  .brand{font-family:"Fraunces",serif;font-weight:600;font-size:19px;letter-spacing:.02em}
+  .brand em{font-style:italic;color:var(--well)}
+  .navlinks{display:flex;gap:22px;align-items:center}
+  .navlinks a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;transition:color .15s}
+  .navlinks a:hover,.navlinks a.active{color:var(--ink)}
+  .navlinks a.cta{color:#101627;background:var(--hot);padding:8px 15px;border-radius:999px;font-weight:600}
+  .navtoggle{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:16px;cursor:pointer}
+  /* hero */
+  header.hero{position:relative;overflow:hidden;padding:96px 0 72px;border-top:0}
+  header.hero .bg{position:absolute;inset:0;z-index:0;background:
+     radial-gradient(1100px 560px at 22% 4%,#223056 0%,rgba(34,48,86,0) 60%),
+     radial-gradient(900px 560px at 88% 30%,#1e2a4c 0%,rgba(30,42,76,0) 62%);}
+  header.hero .stars{position:absolute;inset:0;z-index:0;opacity:.5}
+  header.hero .wrap{position:relative;z-index:1}
+  .horizonSvg{width:100%;max-width:520px;height:auto;display:block;margin:0 0 26px}
+  h1.title{font-size:clamp(44px,9vw,104px);margin:0;line-height:.92}
+  h1.title em{font-style:italic;color:var(--well)}
+  .subtitle{font-family:"Fraunces",serif;font-style:italic;font-size:clamp(17px,2.3vw,24px);color:var(--ink-soft);margin:12px 0 0}
+  .tagline{margin:22px 0 0;font-size:clamp(15px,1.7vw,18px);color:var(--ink);max-width:60ch}
+  .tagline b{color:var(--orange);font-weight:600}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .btn{font-family:"Space Grotesk";font-size:14.5px;font-weight:600;text-decoration:none;padding:12px 20px;border-radius:999px;transition:.15s;display:inline-flex;align-items:center;gap:8px}
+  .btn.primary{background:var(--hot);color:#101627}
+  .btn.primary:hover{background:#fff}
+  .btn.ghost{border:1px solid rgba(239,232,216,.3);color:var(--ink)}
+  .btn.ghost:hover{border-color:rgba(239,232,216,.6)}
+  .stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
+  .stat b{font-family:"Fraunces",serif;font-size:26px;color:var(--ink);display:block}
+  .stat span{font-size:12.5px;color:var(--ink-dim);letter-spacing:.04em}
+  /* generic headings in sections */
+  h2.sec{font-size:clamp(26px,3.4vw,40px);margin:0 0 16px}
+  h2.sec em{font-style:italic;color:var(--perm)}
+  /* vision / mission */
+  .vm{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+  .vm .panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px}
+  .vm .panel h3{font-size:20px;margin:0 0 8px;color:var(--well)}
+  .vm .panel p{color:var(--ink-soft);margin:0;font-size:15.5px}
+  .horizons{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .h-card{background:linear-gradient(160deg,rgba(255,255,255,.03),rgba(255,255,255,0));border:1px solid var(--line);border-radius:16px;padding:22px;position:relative}
+  .h-card .num{font-family:"Fraunces",serif;font-style:italic;font-size:15px;color:var(--ink-dim)}
+  .h-card h3{font-size:21px;margin:6px 0 8px}
+  .h-card.one h3{color:var(--safety)} .h-card.two h3{color:var(--perm)} .h-card.three h3{color:var(--sys)}
+  .h-card p{font-size:14px;color:var(--ink-soft);margin:0}
+  /* about pillars */
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+  .pillar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px}
+  .pillar h3{font-size:18px;margin:0 0 8px}
+  .pillar p{font-size:14px;color:var(--ink-soft);margin:0}
+  .pillar .tag{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);font-weight:600}
+  /* map */
+  .mapframe{margin-top:22px;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--ground-2)}
+  .mapframe iframe{width:100%;height:760px;border:0;display:block}
+  .maplinks{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+  .maplinks a{font-size:13.5px;color:var(--ink-soft);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:9px 15px;transition:.15s}
+  .maplinks a:hover{color:var(--ink);border-color:rgba(239,232,216,.4)}
+  /* members */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:24px}
+  .mcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;border-top:3px solid var(--c,#888);transition:.15s}
+  .mcard:hover{background:rgba(255,255,255,.05)}
+  .mcard .clabel{font-size:11px;letter-spacing:.06em;color:var(--c,#aaa);font-weight:600}
+  .mcard h3{font-size:16.5px;margin:4px 0 2px;font-family:"Space Grotesk";font-weight:600;letter-spacing:0}
+  .mcard .role{font-size:13px;color:var(--ink-soft);margin:6px 0 0;line-height:1.45}
+  .mcard .meta{margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .badge{font-size:10.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-dim);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+  .badge.lead{color:#101627;background:var(--well);border-color:transparent;font-weight:600}
+  .mcard a.sch{font-size:12.5px;color:var(--cA);text-decoration:none;border-bottom:1px solid rgba(79,209,197,.35)}
+  .mcard a.sch:hover{color:#fff}
+  .subhead{font-family:"Fraunces",serif;font-size:20px;margin:34px 0 2px}
+  .muted{color:var(--ink-dim);font-size:13.5px;margin:4px 0 0}
+  /* publications */
+  .publist{margin-top:22px;display:flex;flex-direction:column;gap:2px}
+  .pub{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:baseline}
+  .pub .yr{font-family:"Fraunces",serif;font-size:18px;color:var(--well)}
+  .pub .body{font-size:14.5px;color:var(--ink-soft)}
+  .pub .body b{color:var(--ink);font-weight:600}
+  /* events */
+  .events{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:22px}
+  .event{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;border-left:3px solid var(--orange)}
+  .event .date{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--orange);font-weight:600}
+  .event h3{font-size:18px;margin:8px 0 4px;font-family:"Fraunces",serif}
+  .event .where{font-size:13px;color:var(--ink-dim)}
+  .event p{font-size:13.5px;color:var(--ink-soft);margin:8px 0 0}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:48px 0 60px;background:var(--ground-2)}
+  footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+  footer h4{font-family:"Space Grotesk";font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 12px;font-weight:600}
+  footer a{color:var(--ink-soft);text-decoration:none;font-size:14px;display:block;margin-bottom:8px}
+  footer a:hover{color:var(--ink)}
+  footer .brand2{font-family:"Fraunces",serif;font-size:22px}
+  footer .fine{color:var(--ink-dim);font-size:12.5px;margin-top:10px;max-width:46ch}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+  @media(max-width:820px){
+    .navlinks{display:none} .navtoggle{display:inline-block}
+    .navlinks.open{display:flex;position:absolute;top:56px;left:0;right:0;flex-direction:column;gap:0;background:var(--ground-2);border-bottom:1px solid var(--line);padding:8px 24px 16px}
+    .navlinks.open a{padding:10px 0}
+    .vm,.horizons,.pillars{grid-template-columns:1fr}
+    footer .cols{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <div class="brand"><em>HORIZONS</em></div>
+    <button class="navtoggle" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+    <div class="navlinks" id="nav">
+      <a href="#vision">Vision</a>
+      <a href="#about">About</a>
+      <a href="#map">The map</a>
+      <a href="#members">Members</a>
+      <a href="#publications">Publications</a>
+      <a href="#events">Events</a>
+      <a class="cta" href="horizons-ecosystem.html">Open map ↗</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="bg"></div>
+  <svg class="stars" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><g fill="#EFE8D8"></g></svg>
+  <div class="wrap">
+    <svg class="horizonSvg" viewBox="0 0 520 120" aria-hidden="true">
+      <path class="hz" d="M10 96 Q 260 44 510 96" fill="none" stroke="#E8A15A" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="hz" d="M10 74 Q 260 26 510 74" fill="none" stroke="#6FC7A0" stroke-width="2.5" stroke-linecap="round"/>
+      <path class="hz" d="M10 52 Q 260 8 510 52" fill="none" stroke="#C0A0E0" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="260" cy="30" r="4" fill="#F3EAD0"/>
+    </svg>
+    <p class="eyebrow">University of Miami · School of Education and Human Development</p>
+    <h1 class="title"><em>HORIZONS</em></h1>
+    <p class="subtitle">Foster Care and Aged Out Youth Wellbeing Initiative</p>
+    <p class="tagline">An interdisciplinary initiative moving foster care research <b>from cost center to community engine</b>, so that young people in and beyond care are known in full.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#map">Explore the ecosystem map</a>
+      <a class="btn ghost" href="#members">Meet the team</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>9</b><span>disciplines</span></div>
+      <div class="stat"><b>17</b><span>research topics</span></div>
+      <div class="stat"><b>10</b><span>wellbeing domains</span></div>
+      <div class="stat"><b>4</b><span>outcome areas</span></div>
+      <div class="stat"><b>17</b><span>faculty</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="vision">
+  <div class="wrap">
+    <p class="eyebrow">Vision &amp; mission</p>
+    <h2 class="sec">Why <em>HORIZONS</em> exists</h2>
+    <div class="vm">
+      <div class="panel">
+        <h3>Vision</h3>
+        <p>A world where young people in and beyond foster care are known in full, and where the systems around them are judged by how those young people actually fare.</p>
+      </div>
+      <div class="panel">
+        <h3>Mission</h3>
+        <p>To unite researchers across the University of Miami to synthesize what is known, test what works, and translate evidence into policy, practice, and tools that improve the wellbeing of children in foster care and youth aging out of it.</p>
+      </div>
+    </div>
+    <div class="horizons">
+      <div class="h-card one"><span class="num">Horizon 1</span><h3>Synthesize</h3><p>Gather and weigh the evidence across disciplines and the ten domains of wellbeing, so the field can see what it knows.</p></div>
+      <div class="h-card two"><span class="num">Horizon 2</span><h3>Experiment</h3><p>Design and test interventions, from cost and ROI models to a responsible AI support guide.</p></div>
+      <div class="h-card three"><span class="num">Horizon 3</span><h3>Translate</h3><p>Turn findings into policy, practice, and community tools that outlast any single study.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2 class="sec">An interdisciplinary <em>engine</em></h2>
+    <p class="lead">HORIZONS is housed in the Responsible Data Analytics Hub within the School of Education and Human Development. It brings together seventeen faculty across nine disciplines, from methodology and law to economics, architecture, and the arts, around a shared subject: the wellbeing of children in foster care and youth aging out of care. The work is organized by the Three Horizons Model and rests on three pillars.</p>
+    <div class="pillars">
+      <div class="pillar"><span class="tag">Pillar 1</span><h3>Evidence synthesis</h3><p>A living map of what the field knows, across seventeen topics and ten domains of wellbeing, so gaps and strengths are visible.</p></div>
+      <div class="pillar"><span class="tag">Pillar 2</span><h3>Cost &amp; ROI</h3><p>The economic case: what disinvestment costs communities, and what support returns, in plain and rigorous terms.</p></div>
+      <div class="pillar"><span class="tag">Pillar 3</span><h3>AI support platform</h3><p>A responsible AI guide to rights, benefits, and resources for young people and the caregivers around them.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="map">
+  <div class="wrap">
+    <p class="eyebrow">The ecosystem map</p>
+    <h2 class="sec">See how it all <em>connects</em></h2>
+    <p class="lead">The interactive map has four views: the child welfare topic landscape, the two-ring ecosystem of disciplines and topics, the scholars and their interdisciplinary ties, and the scholarly network by citations and co-authorship. Click any node to explore.</p>
+    <div class="mapframe">
+      <iframe srcdoc="<!DOCTYPE html>
+<html lang=&quot;en&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>The HORIZONS Ecosystem · University of Miami</title>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+  :root{
+    --ground:#131a2c; --ink:#EFE8D8; --ink-soft:#B7BFD2; --ink-dim:#7d879e;
+    --line:rgba(239,232,216,.12); --hot:#F3EAD0; --thread:#5b6478; --co:#EAD6A0; --tie:#7FE0D4;
+    --s-safety:#E8A15A; --s-perm:#6FC7A0; --s-well:#EAD6A0; --s-sys:#C0A0E0;
+    --cA:#4FD1C5; --cB:#F0898B; --cC:#88CE7C; --cD:#E96A6A;
+    --cE:#7FB3F0; --cF:#B79BE6; --cG:#E6B24A; --cH:#E8935A; --cI:#E689C0;
+  }
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{background:radial-gradient(1200px 780px at 26% 8%,#223056 0%,rgba(34,48,86,0) 60%),
+      radial-gradient(1000px 720px at 86% 94%,#1e2a4c 0%,rgba(30,42,76,0) 62%),var(--ground);
+    color:var(--ink);font-family:&quot;Space Grotesk&quot;,system-ui,sans-serif;min-height:100vh;-webkit-font-smoothing:antialiased;}
+  header.top{max-width:1480px;margin:0 auto;padding:32px 28px 6px}
+  .eyebrow{font-size:12px;letter-spacing:.26em;text-transform:uppercase;color:var(--cA);font-weight:600;margin:0 0 12px}
+  h1{font-family:&quot;Fraunces&quot;,Georgia,serif;font-weight:600;font-size:clamp(28px,4.6vw,50px);line-height:1.02;margin:0 0 12px;letter-spacing:-.01em}
+  h1 em{font-style:italic;color:var(--s-well)}
+  .switch{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:2px 0 14px}
+  .switch button{font-family:&quot;Space Grotesk&quot;;font-size:13.5px;font-weight:500;padding:9px 16px;background:transparent;color:var(--ink-soft);border:0;cursor:pointer;transition:.15s;border-right:1px solid var(--line)}
+  .switch button:last-child{border-right:0}
+  .switch button.on{background:var(--hot);color:#101627}
+  .thesis{max-width:870px;color:var(--ink-soft);font-size:clamp(14px,1.5vw,16px);line-height:1.55;margin:0 0 4px}
+  .thesis b{color:var(--ink);font-weight:600}
+  .howto{color:var(--ink-dim);font-size:13.5px;margin:10px 0 0}
+  .howto b{color:var(--ink);font-weight:600}
+  .wrap{max-width:1480px;margin:0 auto;padding:12px 20px 60px;display:grid;grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);gap:26px;align-items:start}
+  .stage{background:linear-gradient(160deg,rgba(255,255,255,.02),rgba(255,255,255,0));border:1px solid var(--line);border-radius:20px;padding:6px;overflow:hidden}
+  svg#map{width:100%;height:auto;display:block}
+  .panel{min-width:0;position:sticky;top:14px}
+  .card{background:rgba(255,255,255,.028);border:1px solid var(--line);border-radius:16px;padding:16px 16px 15px;margin-bottom:15px}
+  .kick{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-dim);margin:0 0 8px}
+  #detail h2{font-family:&quot;Fraunces&quot;,serif;font-weight:600;font-size:22px;margin:0 0 3px;line-height:1.12}
+  #detail .cites{font-family:&quot;Fraunces&quot;,serif;font-size:15px;color:var(--co);margin:0 0 8px}
+  #detail .role{color:var(--ink-soft);font-size:13.5px;line-height:1.52;margin:0 0 6px}
+  .angles{list-style:none;padding:0;margin:8px 0 0}
+  .angles li{font-size:13.5px;color:var(--ink-soft);line-height:1.5;padding:8px 0 8px 16px;border-left:2px solid var(--ac,var(--s-well));margin-bottom:6px;background:rgba(255,255,255,.02)}
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:9px 0 2px}
+  .chip{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink-soft);font-family:&quot;Space Grotesk&quot;}
+  .chip.click{cursor:pointer;transition:.15s}
+  .chip.click:hover{border-color:rgba(239,232,216,.4);color:var(--ink)}
+  .chip .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px;vertical-align:middle}
+  .chip small{color:var(--ink-dim);margin-left:5px}
+  .lens-row,.toggle{display:flex;flex-wrap:wrap;gap:7px}
+  .lens,.tg{font-size:12.5px;padding:7px 12px;border-radius:11px;cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink-soft);font-family:&quot;Space Grotesk&quot;;font-weight:500;transition:.15s;text-align:left}
+  .tg{border-radius:999px}
+  .lens:hover,.tg:hover{color:var(--ink);border-color:rgba(243,234,208,.4)}
+  .lens.active,.tg.on{background:rgba(243,234,208,.1);border-color:rgba(243,234,208,.4);color:var(--ink)}
+  .areas{display:grid;grid-template-columns:1fr;gap:12px}
+  .area h3{font-family:&quot;Fraunces&quot;,serif;font-weight:600;font-size:15px;margin:0 0 3px}
+  .area p{font-size:12.5px;color:var(--ink-dim);line-height:1.45;margin:0 0 8px}
+  .tp{width:100%;text-align:left;cursor:pointer;border:0;background:transparent;color:inherit;font-family:inherit;padding:7px 10px;border-radius:9px;transition:.15s;display:flex;align-items:baseline;gap:9px}
+  .tp:hover{background:rgba(255,255,255,.05)}
+  .tp.active{background:rgba(243,234,208,.1);outline:1px solid rgba(243,234,208,.3)}
+  .tp .tdot{width:9px;height:9px;border-radius:50%;flex:none;margin-top:5px}
+  .tp .tn{font-size:13px;color:var(--ink-soft)}.tp.active .tn{color:var(--ink)}
+  .tp .cnt{font-size:11px;color:var(--ink-dim);margin-left:auto;flex:none}
+  .legend{display:grid;grid-template-columns:1fr;gap:6px}
+  .lg{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--ink-soft)}
+  .lg .sw{width:11px;height:11px;border-radius:4px;flex:none}
+  .note{font-size:12px;color:var(--ink-dim);line-height:1.5;margin:10px 0 0}
+  a.scholar{color:var(--cA);text-decoration:none;font-size:12.5px;border-bottom:1px solid rgba(79,209,197,.35)}
+  a.scholar:hover{color:#fff}
+  .btn-reset{margin-top:12px;font-family:&quot;Space Grotesk&quot;;font-size:12.5px;color:var(--ink-dim);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 15px;cursor:pointer}
+  .btn-reset:hover{color:var(--ink);border-color:rgba(239,232,216,.35)}
+  /* edges */
+  .band{fill:none;transition:opacity .2s}
+  .fedge{fill:none;stroke:var(--co);stroke-width:1.4;opacity:0;transition:opacity .2s}
+  .fedge.show{opacity:.6}
+  .ecoedge{fill:none;stroke:var(--thread);stroke-width:1;opacity:.1;transition:opacity .2s}
+  .ecoedge.ebb{opacity:.04}
+  .ecoedge.hot{stroke:var(--hot);opacity:.82;stroke-width:1.7}
+  .ecoedge.ebb.hot{opacity:.5;stroke-width:1.1;stroke-dasharray:2 4}
+  .ecoedge.mute{opacity:.02}
+  .stie{fill:none;stroke:var(--tie);stroke-width:1.3;transition:opacity .2s,stroke-width .2s}
+  .stie.base{opacity:.16}.stie.hot{opacity:.9;stroke-width:2}.stie.dim{opacity:.03}
+  .net{fill:none;transition:opacity .2s,stroke-width .2s}
+  .net.aff{stroke:var(--thread);stroke-width:1;opacity:.12;stroke-dasharray:3 4}
+  .net.co{stroke:var(--co);stroke-width:2;opacity:.7}
+  .net.hot{opacity:.9;stroke-width:2.2;stroke:var(--hot);stroke-dasharray:0}.net.dim{opacity:.02}
+  .net.hide,.stie.hide,.fedge.hide,.ecoedge.hide{display:none}
+  /* nodes */
+  .dnode{cursor:pointer}
+  .dnode circle.dot{transition:r .2s}
+  .dnode circle.halo{fill:none;opacity:0;transition:opacity .2s}
+  .dnode text{font-family:&quot;Space Grotesk&quot;;font-size:13px;fill:var(--ink-soft);text-anchor:middle;pointer-events:none;transition:fill .2s}
+  .dnode.eco text{font-size:9.5px}
+  .dnode:hover circle.dot,.dnode.sel circle.dot{r:14}
+  .dnode.eco:hover circle.dot,.dnode.eco.sel circle.dot{r:11}
+  .dnode:hover text,.dnode.sel text{fill:var(--ink)}
+  .dnode.sel circle.halo{opacity:.95}
+  .dnode.mute{opacity:.2}
+  .fnode{cursor:pointer}
+  .fnode circle.fdot{transition:r .2s}
+  .fnode circle.fhalo,.fnode circle.fspine{fill:none;opacity:0;transition:opacity .2s}
+  .fnode text{font-family:&quot;Space Grotesk&quot;;font-size:11px;fill:var(--ink-soft);text-anchor:middle;pointer-events:none;transition:fill .2s}
+  .fnode:hover text,.fnode.sel text{fill:#fff}
+  .fnode.sel circle.fhalo{opacity:.95}
+  .fnode.mute{opacity:.16}
+  .arealbl{font-family:&quot;Fraunces&quot;,serif;font-style:italic;text-anchor:middle;transition:opacity .2s}
+  .arealbl.mute{opacity:.3}
+  .clabel{font-family:&quot;Space Grotesk&quot;;font-weight:600;font-size:12.5px;text-anchor:middle;transition:opacity .2s}
+  .clabel.mute{opacity:.25}
+  .ct{font-family:&quot;Fraunces&quot;,serif;font-style:italic;font-size:14px;fill:var(--ink);text-anchor:middle}
+  .ct.sub{font-size:10.5px;letter-spacing:.15em;text-transform:uppercase;fill:var(--ink-dim);font-style:normal;font-family:&quot;Space Grotesk&quot;}
+  .hide{display:none}
+  .dnode:focus,.fnode:focus{outline:none}
+  .dnode:focus-visible circle.halo,.fnode:focus-visible circle.fhalo{opacity:.9;stroke:var(--hot);stroke-width:2}
+  @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}.panel{position:static}}
+</style>
+</head>
+<body>
+<header class=&quot;top&quot;>
+  <p class=&quot;eyebrow&quot;>University of Miami · School of Education and Human Development · Responsible Data Analytics Hub</p>
+  <h1>The <em>HORIZONS</em> Ecosystem</h1>
+  <div class=&quot;switch&quot;>
+    <button id=&quot;btn-topics&quot; class=&quot;on&quot;>Topic landscape</button>
+    <button id=&quot;btn-eco&quot;>Ecosystem</button>
+    <button id=&quot;btn-scholars&quot;>Scholars &amp;amp; ties</button>
+    <button id=&quot;btn-network&quot;>Scholarly network</button>
+  </div>
+  <p class=&quot;thesis&quot; id=&quot;thesis&quot;></p>
+  <p class=&quot;howto&quot; id=&quot;howto&quot;></p>
+</header>
+
+<div class=&quot;wrap&quot;>
+  <div class=&quot;stage&quot;>
+    <svg id=&quot;map&quot; viewBox=&quot;0 0 1100 1120&quot; role=&quot;img&quot; aria-label=&quot;Four views of the initiative: topic landscape, ecosystem of disciplines and topics, scholars and their interdisciplinary ties, and the scholarly network.&quot;>
+      <g id=&quot;bands&quot;></g>
+      <g id=&quot;net&quot;></g>
+      <g id=&quot;ecoEdges&quot;></g>
+      <g id=&quot;fedges&quot;></g>
+      <g id=&quot;sties&quot;></g>
+      <g id=&quot;center&quot;></g>
+      <g id=&quot;arealbls&quot;></g>
+      <g id=&quot;clusters&quot;></g>
+      <g id=&quot;nodes&quot;></g>
+      <g id=&quot;ecoTopics&quot;></g>
+      <g id=&quot;fnodes&quot;></g>
+    </svg>
+  </div>
+  <div class=&quot;panel&quot;>
+    <div class=&quot;card&quot; id=&quot;detail&quot;></div>
+    <div id=&quot;sideExtra&quot;></div>
+  </div>
+</div>
+
+<script>
+const AREAS = {
+  safety:{label:&quot;Safety&quot;, color:&quot;#E8A15A&quot;, blurb:&quot;The front end and staying safe.&quot;, topics:[&quot;prevention&quot;,&quot;safety&quot;]},
+  permanency:{label:&quot;Permanency&quot;, color:&quot;#6FC7A0&quot;, blurb:&quot;A lasting home and lasting ties.&quot;, topics:[&quot;reunification&quot;,&quot;permanency&quot;,&quot;connection&quot;]},
+  wellbeing:{label:&quot;Wellbeing&quot;, color:&quot;#EAD6A0&quot;, blurb:&quot;How a young person is actually doing, across ten domains.&quot;, topics:[&quot;psychological&quot;,&quot;physical&quot;,&quot;nutritional&quot;,&quot;educational&quot;,&quot;economic&quot;,&quot;housing&quot;,&quot;relational&quot;,&quot;civic&quot;,&quot;digital&quot;,&quot;cultural&quot;]},
+  system:{label:&quot;System &amp; equity&quot;, color:&quot;#C0A0E0&quot;, blurb:&quot;The people and fairness of the system itself.&quot;, topics:[&quot;caregivers&quot;,&quot;equity&quot;]},
+};
+const TOPICS = {
+  prevention:{l1:&quot;Prevention&quot;,l2:&quot;&amp; front end&quot;,desc:&quot;Maltreatment, the report and investigation process, and the removal decision, the front end that creates the population.&quot;,angles:[&quot;What turns a maltreatment report into a removal, and where can support divert it?&quot;,&quot;Evaluating Family First prevention services in Florida.&quot;]},
+  safety:{l1:&quot;Safety&quot;,l2:&quot;&amp; re-entry&quot;,desc:&quot;Maltreatment recurrence, safety within placements, and re-entry into care after exit.&quot;,angles:[&quot;Predictors of re-entry after reunification.&quot;,&quot;Safety and stability across placement moves.&quot;]},
+  reunification:{l1:&quot;Reunification&quot;,l2:&quot;&amp; family&quot;,desc:&quot;Reunifying families, the birth family as a subject, and the family regulation critique.&quot;,angles:[&quot;What makes reunification durable?&quot;,&quot;How removal reshapes families and communities.&quot;]},
+  permanency:{l1:&quot;Adoption &amp;&quot;,l2:&quot;guardianship&quot;,desc:&quot;Adoption, guardianship, and legally permanent homes, including kinship permanency.&quot;,angles:[&quot;Kinship versus non-kinship permanency.&quot;,&quot;Guardianship as an underused route to permanency.&quot;]},
+  connection:{l1:&quot;Aging out&quot;,l2:&quot;&amp; connection&quot;,desc:&quot;Transition to adulthood, independent living, and lifelong relationships.&quot;,angles:[&quot;Which independent living supports move self-sufficiency?&quot;,&quot;Natural mentors and lifelong connection.&quot;]},
+  psychological:{l1:&quot;Psychological&quot;,l2:&quot;&quot;,desc:&quot;Trauma, depression, anxiety, identity, post traumatic growth, agency.&quot;,angles:[&quot;Trauma and post-traumatic growth trajectories.&quot;,&quot;Culturally valid measurement of wellbeing.&quot;]},
+  physical:{l1:&quot;Physical&quot;,l2:&quot;&quot;,desc:&quot;Chronic conditions, healthcare access, sleep, exercise, kinesiology.&quot;,angles:[&quot;Healthcare access, sleep, and activity.&quot;,&quot;Kinesiology and exercise as intervention.&quot;]},
+  nutritional:{l1:&quot;Nutritional&quot;,l2:&quot;&quot;,desc:&quot;Food security, dietary patterns, eating, cooking skill, food environment.&quot;,angles:[&quot;Food security across placements.&quot;,&quot;Cooking skill as independent-living readiness.&quot;]},
+  educational:{l1:&quot;Educational&quot;,l2:&quot;&quot;,desc:&quot;Attainment, postsecondary access, learning differences, school stability, mentoring.&quot;,angles:[&quot;How placement moves disrupt learning.&quot;,&quot;Postsecondary access and tuition waivers.&quot;]},
+  economic:{l1:&quot;Economic&quot;,l2:&quot;&quot;,desc:&quot;Employment, earnings, financial literacy, credit and debt, asset building, benefits.&quot;,angles:[&quot;Financial capability and asset building.&quot;,&quot;Cost analysis and ROI of transition support.&quot;]},
+  housing:{l1:&quot;Housing&quot;,l2:&quot;&amp; space&quot;,desc:&quot;Placement design, transitional housing, homelessness, independent living spaces.&quot;,angles:[&quot;Design of independent living environments.&quot;,&quot;Homelessness prevention for transition-age youth.&quot;]},
+  relational:{l1:&quot;Relational&quot;,l2:&quot;&amp; social&quot;,desc:&quot;Kinship ties, siblings, mentoring, friendship, romantic relationships, parenting.&quot;,angles:[&quot;Sibling co-placement and kinship ties.&quot;,&quot;Mentoring as a protective factor.&quot;]},
+  civic:{l1:&quot;Civic&quot;,l2:&quot;&amp; legal&quot;,desc:&quot;Legal rights, identity documents, voting, justice system involvement.&quot;,angles:[&quot;Identity documents and rights at exit.&quot;,&quot;Crossover youth and justice involvement.&quot;]},
+  digital:{l1:&quot;Digital&quot;,l2:&quot;&amp; info&quot;,desc:&quot;Device access, digital literacy, privacy, navigation of services, information.&quot;,angles:[&quot;Digital literacy and navigating services.&quot;,&quot;An AI guide to benefits and rights.&quot;]},
+  cultural:{l1:&quot;Culture&quot;,l2:&quot;&amp; identity&quot;,desc:&quot;Faith, racial and ethnic identity, indigenous identity, LGBTQ identity, cultural continuity.&quot;,angles:[&quot;Identity and continuity in care.&quot;,&quot;Reframing the public story of foster youth.&quot;]},
+  caregivers:{l1:&quot;Caregivers&quot;,l2:&quot;&amp; workforce&quot;,desc:&quot;Foster and kin caregivers and the workforce: recruitment, training, retention, caseload.&quot;,angles:[&quot;Caregiver recruitment and retention.&quot;,&quot;Caseworker caseload and turnover.&quot;]},
+  equity:{l1:&quot;Equity&quot;,l2:&quot;&amp; data ethics&quot;,desc:&quot;Racial disproportionality, ICWA, and the ethics of predictive risk models.&quot;,angles:[&quot;Disproportionality across the pipeline.&quot;,&quot;Ethics of predictive risk models in screening.&quot;]},
+};
+const CLUSTERS = {
+  A:{name:&quot;Methodology &amp; Analytics&quot;,color:&quot;#4FD1C5&quot;,angle:-90}, B:{name:&quot;Social &amp; Developmental&quot;,color:&quot;#F0898B&quot;,angle:-50},
+  C:{name:&quot;Education &amp; Workforce&quot;,color:&quot;#88CE7C&quot;,angle:-10}, D:{name:&quot;Health, Body &amp; Kinesiology&quot;,color:&quot;#E96A6A&quot;,angle:30},
+  E:{name:&quot;Spatial Environment&quot;,color:&quot;#7FB3F0&quot;,angle:70}, F:{name:&quot;Technology &amp; HCI&quot;,color:&quot;#B79BE6&quot;,angle:110},
+  G:{name:&quot;Law, Policy &amp; Governance&quot;,color:&quot;#E6B24A&quot;,angle:150}, H:{name:&quot;Economics &amp; Finance&quot;,color:&quot;#E8935A&quot;,angle:190},
+  I:{name:&quot;Communications &amp; Humanities&quot;,color:&quot;#E689C0&quot;,angle:230},
+};
+const FAC = {
+  ahn:{name:&quot;Soyeon Ahn&quot;,last:&quot;Ahn&quot;,cl:&quot;A&quot;,spine:true,d:[&quot;economic&quot;,&quot;digital&quot;,&quot;psychological&quot;],role:&quot;Meta-analysis, measurement, data analytics and AI for social good. Works across every topic.&quot;,cites:9600,url:&quot;Q-nHiFMAAAAJ&quot;,interests:[&quot;Meta-analysis&quot;,&quot;Measurement&quot;,&quot;Data analytics &amp; AI&quot;],coauthors:[&quot;Betsy Becker&quot;,&quot;Barbara Millet (UM)&quot;],tags:[&quot;quant&quot;,&quot;ai&quot;,&quot;econ&quot;]},
+  kara:{name:&quot;Yusuf Kara&quot;,last:&quot;Kara&quot;,cl:&quot;A&quot;,spine:true,d:[&quot;educational&quot;,&quot;psychological&quot;],role:&quot;Quantitative methods, Bayesian estimation, item response theory, reading assessment.&quot;,cites:350,url:&quot;L_EXwkkAAAAJ&quot;,interests:[&quot;Quantitative methods&quot;,&quot;Bayesian estimation&quot;,&quot;IRT&quot;,&quot;Reading assessment&quot;],coauthors:[&quot;Joseph Nese&quot;,&quot;Cornelis Potgieter&quot;],tags:[&quot;quant&quot;,&quot;assess&quot;]},
+  guo:{name:&quot;Rui Guo&quot;,last:&quot;Guo&quot;,cl:&quot;A&quot;,spine:true,d:[&quot;economic&quot;,&quot;educational&quot;],role:&quot;Research methods and program evaluation.&quot;,cites:null,url:null,interests:[&quot;Research methods&quot;,&quot;Program evaluation&quot;],coauthors:[],tags:[&quot;quant&quot;,&quot;eval&quot;]},
+  shearer:{name:&quot;Rebecca Shearer&quot;,last:&quot;Shearer&quot;,cl:&quot;B&quot;,d:[&quot;psychological&quot;,&quot;relational&quot;,&quot;educational&quot;,&quot;prevention&quot;,&quot;safety&quot;,&quot;permanency&quot;,&quot;caregivers&quot;],role:&quot;Early childhood social emotional development, prevention, community partnership research.&quot;,cites:4200,url:&quot;s1S2AdUAAAAJ&quot;,interests:[&quot;Early childhood&quot;,&quot;Social-emotional&quot;,&quot;School readiness&quot;,&quot;Head Start&quot;],coauthors:[&quot;Christine Delgado&quot;,&quot;Amanda Williford&quot;],tags:[&quot;child&quot;,&quot;community&quot;,&quot;assess&quot;,&quot;health&quot;]},
+  kohnwood:{name:&quot;Laura Kohn-Wood&quot;,last:&quot;Kohn-Wood&quot;,cl:&quot;B&quot;,d:[&quot;psychological&quot;,&quot;cultural&quot;,&quot;equity&quot;,&quot;caregivers&quot;,&quot;reunification&quot;],role:&quot;Mental health disparities, racial identity, community psychology, cultural competency.&quot;,cites:null,url:null,interests:[&quot;Mental health disparities&quot;,&quot;Racial identity&quot;,&quot;Community psychology&quot;],coauthors:[&quot;Kira Hudson Banks&quot;,&quot;Michael Spencer&quot;],tags:[&quot;child&quot;,&quot;community&quot;,&quot;race&quot;,&quot;health&quot;]},
+  skidmore:{name:&quot;Samuel Skidmore&quot;,last:&quot;Skidmore&quot;,cl:&quot;B&quot;,d:[&quot;psychological&quot;,&quot;relational&quot;,&quot;caregivers&quot;],role:&quot;Counseling and mental health; workforce and caregiver support.&quot;,cites:null,url:null,interests:[&quot;Counseling&quot;,&quot;Mental health&quot;],coauthors:[],tags:[&quot;health&quot;]},
+  santiago:{name:&quot;Eduardo Santiago&quot;,last:&quot;Santiago&quot;,cl:&quot;H&quot;,d:[&quot;economic&quot;,&quot;connection&quot;,&quot;educational&quot;],role:&quot;Economics and finance; financial capability, employment and earnings, and the economics of transition for youth aging out of care.&quot;,cites:null,url:null,interests:[&quot;Economics &amp; finance&quot;,&quot;Financial capability&quot;,&quot;Economics of education&quot;],coauthors:[],tags:[&quot;econ&quot;]},
+  mcphillip:{name:&quot;Ellenmarie McPhillip&quot;,last:&quot;McPhillip&quot;,cl:&quot;C&quot;,d:[&quot;educational&quot;,&quot;relational&quot;],role:&quot;Teaching, literacy, and learning.&quot;,cites:null,url:null,interests:[&quot;Teaching&quot;,&quot;Literacy&quot;,&quot;Learning&quot;],coauthors:[],tags:[&quot;assess&quot;,&quot;child&quot;]},
+  witte:{name:&quot;Michellina Witte&quot;,last:&quot;Witte&quot;,cl:&quot;D&quot;,d:[&quot;physical&quot;,&quot;nutritional&quot;,&quot;psychological&quot;],role:&quot;Nutrition and health; physical and nutritional wellbeing.&quot;,cites:null,url:null,interests:[&quot;Nutrition&quot;,&quot;Health&quot;,&quot;Physical wellbeing&quot;],coauthors:[],tags:[&quot;health&quot;]},
+  park:{name:&quot;Youngho Park&quot;,last:&quot;Park&quot;,cl:&quot;D&quot;,d:[&quot;physical&quot;,&quot;digital&quot;],role:&quot;Kinesiology and sport sciences; sport analytics, big data, response bias methods.&quot;,cites:null,url:null,interests:[&quot;Sport analytics&quot;,&quot;Consumer behavior&quot;,&quot;Big data&quot;,&quot;Response bias&quot;],coauthors:[],tags:[&quot;ai&quot;,&quot;sport&quot;,&quot;health&quot;]},
+  barnes:{name:&quot;Germane Barnes&quot;,last:&quot;Barnes&quot;,cl:&quot;E&quot;,d:[&quot;housing&quot;,&quot;cultural&quot;,&quot;connection&quot;],role:&quot;Architecture and identity; home, housing, belonging; independent living environments.&quot;,cites:null,url:null,interests:[&quot;Architecture &amp; identity&quot;,&quot;Housing &amp; belonging&quot;,&quot;Community design&quot;],coauthors:[],tags:[&quot;race&quot;,&quot;housing&quot;]},
+  chuan:{name:&quot;Ching-Hua Chuan&quot;,last:&quot;Chuan&quot;,cl:&quot;F&quot;,spine:true,d:[&quot;digital&quot;,&quot;psychological&quot;,&quot;civic&quot;,&quot;equity&quot;],role:&quot;Big data, AI, human centered computing, responsible AI; chatbot and dashboard. Works across every topic.&quot;,cites:1710,url:&quot;LnzPb80AAAAJ&quot;,interests:[&quot;Human-centered computing&quot;,&quot;Responsible AI&quot;,&quot;Machine learning&quot;,&quot;Music info retrieval&quot;,&quot;Health communication&quot;],coauthors:[&quot;Dorien Herremans&quot;,&quot;Weiting Tao (UM)&quot;,&quot;Wan-Hsiu Tsai (UM)&quot;],tags:[&quot;ai&quot;,&quot;music&quot;,&quot;health&quot;]},
+  stewart:{name:&quot;Kele Stewart&quot;,last:&quot;Stewart&quot;,cl:&quot;G&quot;,d:[&quot;civic&quot;,&quot;prevention&quot;,&quot;safety&quot;,&quot;reunification&quot;,&quot;permanency&quot;,&quot;connection&quot;,&quot;equity&quot;,&quot;housing&quot;],role:&quot;Child welfare law, children's rights, family regulation critique, aging out advocacy.&quot;,cites:null,url:null,interests:[&quot;Child welfare law&quot;,&quot;Children's rights&quot;,&quot;Family regulation&quot;,&quot;Clinical legal education&quot;],coauthors:[&quot;Wendy Cavendish (UM)&quot;],tags:[&quot;law&quot;,&quot;child&quot;]},
+  johnson:{name:&quot;Joseph Johnson&quot;,last:&quot;Johnson&quot;,cl:&quot;H&quot;,spine:true,d:[&quot;economic&quot;,&quot;civic&quot;,&quot;connection&quot;],role:&quot;Business, big data; organizations, financial capability, data analytics. Works across every topic.&quot;,cites:null,url:null,interests:[&quot;Organizations &amp; management&quot;,&quot;Financial capability&quot;,&quot;Data analytics&quot;],coauthors:[],tags:[&quot;econ&quot;,&quot;ai&quot;]},
+  baker:{name:&quot;Bruce Baker&quot;,last:&quot;Baker&quot;,cl:&quot;H&quot;,d:[&quot;economic&quot;,&quot;educational&quot;,&quot;housing&quot;],role:&quot;School finance, economics of education, and cost analysis; anchors the cost and ROI argument.&quot;,cites:8700,url:&quot;0NQWga8AAAAJ&quot;,interests:[&quot;School finance&quot;,&quot;Economics of education&quot;,&quot;Cost analysis&quot;,&quot;Education policy&quot;],coauthors:[&quot;Lori Taylor&quot;,&quot;Matthew Chingos&quot;],tags:[&quot;econ&quot;,&quot;quant&quot;]},
+  tsai:{name:&quot;Wan-Hsiu (Sunny) Tsai&quot;,last:&quot;Tsai&quot;,cl:&quot;I&quot;,d:[&quot;cultural&quot;,&quot;civic&quot;,&quot;equity&quot;,&quot;connection&quot;,&quot;psychological&quot;],role:&quot;Strategic and health communication; representation, narrative, public support.&quot;,cites:7600,url:&quot;X507cE0AAAAJ&quot;,interests:[&quot;Computational communication&quot;,&quot;AI&quot;,&quot;Augmented reality&quot;,&quot;Minority consumers&quot;,&quot;Health communication&quot;],coauthors:[&quot;Linjuan Rita Men&quot;,&quot;Weiting Tao (UM)&quot;],tags:[&quot;ai&quot;,&quot;race&quot;,&quot;health&quot;]},
+  chattah:{name:&quot;Juan Chattah&quot;,last:&quot;Chattah&quot;,cl:&quot;I&quot;,d:[&quot;psychological&quot;,&quot;cultural&quot;,&quot;connection&quot;],role:&quot;Music cognition, meaning making, and the arts; emotion, narrative, identity.&quot;,cites:620,url:&quot;fdOEVt0AAAAJ&quot;,interests:[&quot;Film music&quot;,&quot;Music cognition&quot;,&quot;Semiotics&quot;,&quot;Meaning-making&quot;],coauthors:[&quot;Barbara Millet (UM)&quot;,&quot;Soyeon Ahn (UM)&quot;],tags:[&quot;music&quot;]},
+};
+const LENSES = {
+  space:{name:&quot;Space&quot;,domains:[&quot;housing&quot;],faculty:[&quot;barnes&quot;,&quot;stewart&quot;,&quot;baker&quot;]},
+  careers:{name:&quot;Career &amp; education&quot;,domains:[&quot;educational&quot;,&quot;economic&quot;],faculty:[&quot;mcphillip&quot;,&quot;baker&quot;,&quot;johnson&quot;,&quot;guo&quot;,&quot;kara&quot;,&quot;stewart&quot;,&quot;santiago&quot;]},
+  bodymind:{name:&quot;Body &amp; mind&quot;,domains:[&quot;psychological&quot;,&quot;physical&quot;,&quot;nutritional&quot;],faculty:[&quot;shearer&quot;,&quot;kohnwood&quot;,&quot;skidmore&quot;,&quot;santiago&quot;,&quot;chattah&quot;,&quot;witte&quot;,&quot;park&quot;]},
+  cost:{name:&quot;Cost &amp; ROI&quot;,domains:[&quot;economic&quot;],faculty:[&quot;johnson&quot;,&quot;baker&quot;,&quot;ahn&quot;,&quot;guo&quot;,&quot;stewart&quot;,&quot;santiago&quot;]},
+  bigdata:{name:&quot;Big data&quot;,domains:[&quot;digital&quot;,&quot;equity&quot;],faculty:[&quot;ahn&quot;,&quot;kara&quot;,&quot;guo&quot;,&quot;chuan&quot;,&quot;johnson&quot;,&quot;park&quot;]},
+  family:{name:&quot;Family &amp; permanency&quot;,domains:[&quot;reunification&quot;,&quot;permanency&quot;,&quot;connection&quot;],faculty:[&quot;stewart&quot;,&quot;kohnwood&quot;,&quot;santiago&quot;,&quot;shearer&quot;,&quot;barnes&quot;]},
+  system:{name:&quot;System &amp; ethics&quot;,domains:[&quot;prevention&quot;,&quot;safety&quot;,&quot;caregivers&quot;,&quot;equity&quot;],faculty:[&quot;stewart&quot;,&quot;kohnwood&quot;,&quot;johnson&quot;,&quot;ahn&quot;,&quot;chuan&quot;,&quot;tsai&quot;,&quot;shearer&quot;]},
+};
+const COAUTH=[{a:&quot;ahn&quot;,b:&quot;chattah&quot;},{a:&quot;chuan&quot;,b:&quot;tsai&quot;}];
+
+// ---------- geometry ----------
+const CX=550, CY=560, R=250, NET_R=300, CLAB=NET_R+96, ECO_INR=195;
+const rad=d=>d*Math.PI/180;
+const seq=[]; Object.entries(AREAS).forEach(([aid,a])=>a.topics.forEach(t=>seq.push({id:t,area:aid})));
+const GAP=9, N=seq.length, slot=(360-GAP*Object.keys(AREAS).length)/N;
+let ang=-90, prev=null; const areaAng={}, tpos={}, etpos={};
+seq.forEach(it=>{ if(it.area!==prev){ ang+=GAP; prev=it.area; if(!areaAng[it.area])areaAng[it.area]={start:ang}; }
+  const a=ang+slot/2; tpos[it.id]={a,x:CX+R*Math.cos(rad(a)),y:CY+R*Math.sin(rad(a)),area:it.area};
+  etpos[it.id]={a,x:CX+ECO_INR*Math.cos(rad(a)),y:CY+ECO_INR*Math.sin(rad(a)),area:it.area};
+  areaAng[it.area].end=ang+slot; ang+=slot; });
+const fids=Object.keys(FAC), fp={};
+fids.forEach(f=>{let x=0,y=0;FAC[f].d.forEach(t=>{x+=tpos[t].x;y+=tpos[t].y;});fp[f]={x:x/FAC[f].d.length,y:y/FAC[f].d.length};});
+for(let it=0;it<120;it++){
+  for(let i=0;i<fids.length;i++)for(let j=i+1;j<fids.length;j++){const a=fp[fids[i]],b=fp[fids[j]];let dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||0.01;const MIN=48;if(d<MIN){const p=(MIN-d)/2,ux=dx/d,uy=dy/d;a.x-=ux*p;a.y-=uy*p;b.x+=ux*p;b.y+=uy*p;}}
+  fids.forEach(f=>{const q=fp[f];let dx=q.x-CX,dy=q.y-CY,d=Math.hypot(dx,dy)||0.01;const mn=108,mx=206;if(d<mn){q.x=CX+dx/d*mn;q.y=CY+dy/d*mn;}if(d>mx){q.x=CX+dx/d*mx;q.y=CY+dy/d*mx;}});
+}
+const cp={};
+Object.entries(CLUSTERS).forEach(([cid,c])=>{const m=fids.filter(f=>FAC[f].cl===cid),n=m.length,ux=Math.cos(rad(c.angle)),uy=Math.sin(rad(c.angle)),tx=-uy,ty=ux,TSEP=n>=4?54:64;
+  m.forEach((f,i)=>{const off=(i-(n-1)/2)*TSEP,rr=NET_R+(i%2===0?0:44);cp[f]={x:CX+rr*ux+off*tx,y:CY+rr*uy+off*ty};});});
+function rFor(c){return c==null?7.5:Math.max(8,Math.min(15,7+4.6*(Math.log10(c)-2.5)));}
+
+// ---------- relations ----------
+const cover={}; Object.keys(TOPICS).forEach(t=>cover[t]=0); Object.values(FAC).forEach(f=>f.d.forEach(t=>cover[t]++));
+const ties=[], tieOf={}; fids.forEach(f=>tieOf[f]=[]);
+for(let i=0;i<fids.length;i++)for(let j=i+1;j<fids.length;j++){const a=fids[i],b=fids[j],shared=FAC[a].d.filter(t=>FAC[b].d.includes(t));
+  if(shared.length){const cross=FAC[a].cl!==FAC[b].cl;ties.push({a,b,shared,cross});tieOf[a].push({o:b,shared,cross});tieOf[b].push({o:a,shared,cross});}}
+const SPINE=fids.filter(f=>FAC[f].spine);
+const affPairs=[], sadj={}; fids.forEach(f=>sadj[f]=new Set());
+for(let i=0;i<fids.length;i++)for(let j=i+1;j<fids.length;j++){const a=fids[i],b=fids[j];if(FAC[a].tags.some(t=>FAC[b].tags.includes(t))){affPairs.push({a,b});sadj[a].add(b);sadj[b].add(a);}}
+COAUTH.forEach(e=>{sadj[e.a].add(e.b);sadj[e.b].add(e.a);});
+
+// ---------- render ----------
+const NS=&quot;http://www.w3.org/2000/svg&quot;, el=id=>document.getElementById(id);
+const mk=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e;};
+function arcPath(r,a0,a1){const p0={x:CX+r*Math.cos(rad(a0)),y:CY+r*Math.sin(rad(a0))},p1={x:CX+r*Math.cos(rad(a1)),y:CY+r*Math.sin(rad(a1))};const large=(a1-a0)>180?1:0;return `M${p0.x} ${p0.y} A ${r} ${r} 0 ${large} 1 ${p1.x} ${p1.y}`;}
+
+const ctT=mk(&quot;g&quot;,{}); ctT.appendChild(mk(&quot;circle&quot;,{cx:CX,cy:CY,r:70,fill:&quot;none&quot;,stroke:&quot;rgba(239,232,216,.2)&quot;,&quot;stroke-dasharray&quot;:&quot;2 6&quot;}));
+let x=mk(&quot;text&quot;,{x:CX,y:CY-6,class:&quot;ct&quot;});x.textContent=&quot;the child welfare&quot;;ctT.appendChild(x);
+x=mk(&quot;text&quot;,{x:CX,y:CY+12,class:&quot;ct&quot;});x.textContent=&quot;field&quot;;ctT.appendChild(x);
+x=mk(&quot;text&quot;,{x:CX,y:CY+32,class:&quot;ct sub&quot;});x.textContent=&quot;three outcomes + system&quot;;ctT.appendChild(x);
+const ctN=mk(&quot;g&quot;,{class:&quot;hide&quot;}); ctN.appendChild(mk(&quot;circle&quot;,{cx:CX,cy:CY,r:60,fill:&quot;none&quot;,stroke:&quot;rgba(239,232,216,.16)&quot;,&quot;stroke-dasharray&quot;:&quot;2 6&quot;}));
+x=mk(&quot;text&quot;,{x:CX,y:CY-2,class:&quot;ct&quot;});x.textContent=&quot;published record&quot;;ctN.appendChild(x);
+x=mk(&quot;text&quot;,{x:CX,y:CY+16,class:&quot;ct&quot;});x.textContent=&quot;&amp; shared keywords&quot;;ctN.appendChild(x);
+el(&quot;center&quot;).append(ctT,ctN);
+
+Object.entries(AREAS).forEach(([aid,a])=>{const aa=areaAng[aid];
+  el(&quot;bands&quot;).appendChild(mk(&quot;path&quot;,{d:arcPath(R,aa.start,aa.end),class:&quot;band&quot;,stroke:a.color,&quot;stroke-width&quot;:16,opacity:.14,&quot;stroke-linecap&quot;:&quot;round&quot;}));
+  el(&quot;bands&quot;).appendChild(mk(&quot;path&quot;,{d:arcPath(R+30,aa.start+2,aa.end-2),class:&quot;band&quot;,stroke:a.color,&quot;stroke-width&quot;:2,opacity:.5,&quot;stroke-linecap&quot;:&quot;round&quot;}));
+  const mid=(aa.start+aa.end)/2,lr=R-98,lx=CX+lr*Math.cos(rad(mid)),ly=CY+lr*Math.sin(rad(mid));
+  const lbl=mk(&quot;text&quot;,{x:lx,y:ly,class:&quot;arealbl&quot;,fill:a.color,&quot;font-size&quot;:aid===&quot;wellbeing&quot;?&quot;17&quot;:&quot;14&quot;});lbl.dataset.aid=aid;lbl.textContent=a.label;el(&quot;arealbls&quot;).appendChild(lbl);
+});
+Object.entries(CLUSTERS).forEach(([cid,c])=>{const ux=Math.cos(rad(c.angle)),uy=Math.sin(rad(c.angle)),lx=CX+CLAB*ux,ly=CY+CLAB*uy;
+  const words=c.name.split(&quot; &quot;),tt=mk(&quot;text&quot;,{x:lx,y:ly,class:&quot;clabel&quot;,fill:c.color});tt.dataset.cid=cid;
+  const mid=Math.ceil(words.length/2);const s1=mk(&quot;tspan&quot;,{x:lx,dy:&quot;-0.2em&quot;});s1.textContent=words.slice(0,mid).join(&quot; &quot;);const s2=mk(&quot;tspan&quot;,{x:lx,dy:&quot;1.15em&quot;});s2.textContent=words.slice(mid).join(&quot; &quot;);
+  tt.append(s1,s2);el(&quot;clusters&quot;).appendChild(tt);});
+
+// scholar->topic edges (scholars tab)
+Object.entries(FAC).forEach(([fid,f])=>f.d.forEach(tid=>{const p1=fp[fid],p2=tpos[tid];const e=mk(&quot;path&quot;,{d:`M${p1.x} ${p1.y} L ${p2.x} ${p2.y}`,class:&quot;fedge&quot;});e.dataset.f=fid;e.dataset.d=tid;el(&quot;fedges&quot;).appendChild(e);}));
+// ties (scholars tab)
+ties.forEach(tie=>{const p1=fp[tie.a],p2=fp[tie.b];const e=mk(&quot;path&quot;,{d:`M${p1.x} ${p1.y} L ${p2.x} ${p2.y}`,class:&quot;stie&quot;});e.dataset.a=tie.a;e.dataset.b=tie.b;e.dataset.cross=tie.cross?&quot;1&quot;:&quot;0&quot;;e.dataset.n=tie.shared.length;el(&quot;sties&quot;).appendChild(e);});
+// network edges
+affPairs.forEach(e=>{const p1=cp[e.a],p2=cp[e.b],mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2,cx=mx+(CX-mx)*0.12,cy=my+(CY-my)*0.12;const path=mk(&quot;path&quot;,{d:`M${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`,class:&quot;net aff&quot;});path.dataset.a=e.a;path.dataset.b=e.b;path.dataset.type=&quot;aff&quot;;el(&quot;net&quot;).appendChild(path);});
+COAUTH.forEach(e=>{const p1=cp[e.a],p2=cp[e.b],mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2,cx=mx+(CX-mx)*0.16,cy=my+(CY-my)*0.16;const path=mk(&quot;path&quot;,{d:`M${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`,class:&quot;net co&quot;});path.dataset.a=e.a;path.dataset.b=e.b;path.dataset.type=&quot;co&quot;;el(&quot;net&quot;).appendChild(path);});
+// ecosystem edges (faculty cp -> eco topic), spine reaches all
+Object.entries(FAC).forEach(([fid,f])=>{const prim=new Set(f.d);const list=f.spine?Object.keys(TOPICS):f.d;
+  list.forEach(tid=>{const p1=cp[fid],p2=etpos[tid],mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2,cx=mx+(CX-mx)*0.14,cy=my+(CY-my)*0.14;
+    const e=mk(&quot;path&quot;,{d:`M${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`,class:&quot;ecoedge&quot;+(f.spine&amp;&amp;!prim.has(tid)?&quot; ebb&quot;:&quot;&quot;)});e.dataset.f=fid;e.dataset.d=tid;el(&quot;ecoEdges&quot;).appendChild(e);});});
+
+// main topic nodes (landscape/scholars)
+Object.entries(TOPICS).forEach(([tid,tp])=>{const p=tpos[tid],col=AREAS[p.area].color;
+  const g=mk(&quot;g&quot;,{class:&quot;dnode&quot;,tabindex:&quot;0&quot;,&quot;data-d&quot;:tid,role:&quot;button&quot;,&quot;aria-label&quot;:tp.l1});
+  g.appendChild(mk(&quot;circle&quot;,{cx:p.x,cy:p.y,r:18,class:&quot;halo&quot;,fill:&quot;none&quot;,stroke:col,&quot;stroke-width&quot;:2,opacity:0}));
+  g.appendChild(mk(&quot;circle&quot;,{cx:p.x,cy:p.y,r:11,class:&quot;dot&quot;,fill:col,&quot;fill-opacity&quot;:.92,stroke:&quot;#101627&quot;,&quot;stroke-width&quot;:1.5}));
+  const lr=R+24,lx=CX+lr*Math.cos(rad(p.a)),ly=CY+lr*Math.sin(rad(p.a));
+  const tx=mk(&quot;text&quot;,{x:lx,y:ly});const s1=mk(&quot;tspan&quot;,{x:lx,dy:tp.l2?&quot;0&quot;:&quot;0.32em&quot;});s1.textContent=tp.l1;tx.appendChild(s1);if(tp.l2){const s2=mk(&quot;tspan&quot;,{x:lx,dy:&quot;1.15em&quot;});s2.textContent=tp.l2;tx.appendChild(s2);}g.appendChild(tx);
+  g.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();tab===&quot;topics&quot;?selectTopic(tid):tab===&quot;scholars&quot;?selectTopicScholars(tid):null;});
+  g.addEventListener(&quot;keydown&quot;,e=>{if(e.key===&quot;Enter&quot;||e.key===&quot; &quot;){e.preventDefault();tab===&quot;topics&quot;?selectTopic(tid):tab===&quot;scholars&quot;?selectTopicScholars(tid):null;}});
+  el(&quot;nodes&quot;).appendChild(g);
+});
+// eco topic nodes (ecosystem tab, inner ring)
+Object.entries(TOPICS).forEach(([tid,tp])=>{const p=etpos[tid],col=AREAS[p.area].color,r=Math.max(6,Math.min(13,6+cover[tid]*0.85));
+  const g=mk(&quot;g&quot;,{class:&quot;dnode eco&quot;,tabindex:&quot;0&quot;,&quot;data-d&quot;:tid,role:&quot;button&quot;,&quot;aria-label&quot;:tp.l1});
+  g.appendChild(mk(&quot;circle&quot;,{cx:p.x,cy:p.y,r:r+6,class:&quot;halo&quot;,fill:&quot;none&quot;,stroke:col,&quot;stroke-width&quot;:2,opacity:0}));
+  g.appendChild(mk(&quot;circle&quot;,{cx:p.x,cy:p.y,r:r,class:&quot;dot&quot;,fill:col,&quot;fill-opacity&quot;:.9,stroke:&quot;#101627&quot;,&quot;stroke-width&quot;:1.2}));
+  const lr=ECO_INR-14,lx=CX+lr*Math.cos(rad(p.a)),ly=CY+lr*Math.sin(rad(p.a));
+  const tx=mk(&quot;text&quot;,{x:lx,y:ly});const s1=mk(&quot;tspan&quot;,{x:lx,dy:tp.l2?&quot;-0.1em&quot;:&quot;0.32em&quot;});s1.textContent=tp.l1;tx.appendChild(s1);if(tp.l2){const s2=mk(&quot;tspan&quot;,{x:lx,dy:&quot;1.05em&quot;});s2.textContent=tp.l2;tx.appendChild(s2);}g.appendChild(tx);
+  g.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();selectEcoTopic(tid);});
+  g.addEventListener(&quot;keydown&quot;,e=>{if(e.key===&quot;Enter&quot;||e.key===&quot; &quot;){e.preventDefault();selectEcoTopic(tid);}});
+  el(&quot;ecoTopics&quot;).appendChild(g);
+});
+// faculty nodes (repositioned per tab)
+const facEls={};
+Object.entries(FAC).forEach(([fid,f])=>{const col=CLUSTERS[f.cl].color;
+  const g=mk(&quot;g&quot;,{class:&quot;fnode&quot;,tabindex:&quot;0&quot;,&quot;data-f&quot;:fid,role:&quot;button&quot;,&quot;aria-label&quot;:f.name});
+  const halo=mk(&quot;circle&quot;,{class:&quot;fhalo&quot;,r:14,fill:&quot;none&quot;,stroke:col,&quot;stroke-width&quot;:2,opacity:0});
+  const spine=mk(&quot;circle&quot;,{class:&quot;fspine&quot;,r:11,fill:&quot;none&quot;,stroke:col,&quot;stroke-width&quot;:1.3,&quot;stroke-dasharray&quot;:&quot;2.5 2.5&quot;,opacity:0});
+  const dot=mk(&quot;circle&quot;,{class:&quot;fdot&quot;,r:6.5,fill:col,&quot;fill-opacity&quot;:.92,stroke:&quot;#101627&quot;,&quot;stroke-width&quot;:1.4});
+  const label=mk(&quot;text&quot;,{});label.textContent=f.last;
+  g.append(halo,spine,dot,label); el(&quot;fnodes&quot;).appendChild(g); facEls[fid]={g,halo,spine,dot,label};
+  g.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();selectFaculty(fid);});
+  g.addEventListener(&quot;keydown&quot;,e=>{if(e.key===&quot;Enter&quot;||e.key===&quot; &quot;){e.preventDefault();selectFaculty(fid);}});
+});
+function placeFaculty(mode){ // scholars=centroid small | network=cp cites | ecosystem=cp uniform
+  fids.forEach(fid=>{const f=FAC[fid],e=facEls[fid];const p=(mode===&quot;scholars&quot;)?fp[fid]:cp[fid];
+    const r=mode===&quot;network&quot;?rFor(f.cites):(mode===&quot;ecosystem&quot;?8:6.5);
+    [e.halo,e.spine,e.dot].forEach(c=>{c.setAttribute(&quot;cx&quot;,p.x);c.setAttribute(&quot;cy&quot;,p.y);});
+    e.dot.setAttribute(&quot;r&quot;,r);e.halo.setAttribute(&quot;r&quot;,r+7);
+    if(mode===&quot;network&quot;){e.spine.setAttribute(&quot;opacity&quot;,0);
+      if(f.cites==null){e.dot.setAttribute(&quot;fill&quot;,&quot;none&quot;);e.dot.setAttribute(&quot;stroke&quot;,CLUSTERS[f.cl].color);e.dot.setAttribute(&quot;stroke-width&quot;,1.6);e.dot.setAttribute(&quot;stroke-dasharray&quot;,&quot;3 3&quot;);}
+      else{e.dot.setAttribute(&quot;fill&quot;,CLUSTERS[f.cl].color);e.dot.setAttribute(&quot;fill-opacity&quot;,.9);e.dot.setAttribute(&quot;stroke&quot;,CLUSTERS[f.cl].color);e.dot.setAttribute(&quot;stroke-width&quot;,1.4);e.dot.setAttribute(&quot;stroke-dasharray&quot;,&quot;0&quot;);}
+    } else {e.spine.setAttribute(&quot;r&quot;,r+4);e.spine.setAttribute(&quot;opacity&quot;,f.spine?.85:0);
+      e.dot.setAttribute(&quot;fill&quot;,CLUSTERS[f.cl].color);e.dot.setAttribute(&quot;fill-opacity&quot;,.92);e.dot.setAttribute(&quot;stroke&quot;,&quot;#101627&quot;);e.dot.setAttribute(&quot;stroke-width&quot;,1.4);e.dot.setAttribute(&quot;stroke-dasharray&quot;,&quot;0&quot;);}
+    e.label.setAttribute(&quot;x&quot;,p.x);e.label.setAttribute(&quot;y&quot;,p.y-(r+5));
+  });
+}
+
+// ---------- interaction ----------
+const detail=el(&quot;detail&quot;);
+let tab=&quot;topics&quot;, edgeMode=&quot;both&quot;;
+function clearHi(){
+  document.querySelectorAll(&quot;.dnode,.fnode&quot;).forEach(n=>n.classList.remove(&quot;sel&quot;,&quot;mute&quot;));
+  document.querySelectorAll(&quot;.arealbl,.clabel&quot;).forEach(n=>n.classList.remove(&quot;mute&quot;));
+  document.querySelectorAll(&quot;.fedge&quot;).forEach(e=>e.classList.remove(&quot;show&quot;));
+  document.querySelectorAll(&quot;.ecoedge&quot;).forEach(e=>e.classList.remove(&quot;hot&quot;,&quot;mute&quot;));
+  document.querySelectorAll(&quot;.stie&quot;).forEach(e=>e.classList.remove(&quot;hot&quot;,&quot;dim&quot;));
+  document.querySelectorAll(&quot;.net&quot;).forEach(e=>e.classList.remove(&quot;hot&quot;,&quot;dim&quot;));
+  document.querySelectorAll(&quot;.tp,.lens&quot;).forEach(n=>n.classList.remove(&quot;active&quot;));
+  baseTies();
+}
+function baseTies(){document.querySelectorAll(&quot;.stie&quot;).forEach(e=>{const on=tab===&quot;scholars&quot;&amp;&amp;e.dataset.cross===&quot;1&quot;&amp;&amp;(+e.dataset.n)>=2;e.classList.toggle(&quot;base&quot;,on);});}
+function tChip(tid){const tp=TOPICS[tid],a=AREAS[tpos[tid].area];return `<button class=&quot;chip click&quot; data-d=&quot;${tid}&quot;><span class=&quot;dot&quot; style=&quot;background:${a.color}&quot;></span>${tp.l1} ${tp.l2}</button>`;}
+function fChip(fid,extra){return `<button class=&quot;chip click&quot; data-f=&quot;${fid}&quot;><span class=&quot;dot&quot; style=&quot;background:${CLUSTERS[FAC[fid].cl].color}&quot;></span>${FAC[fid].name}${extra?`<small>${extra}</small>`:&quot;&quot;}</button>`;}
+function wire(){
+  detail.querySelectorAll(&quot;.chip.click[data-d]&quot;).forEach(c=>c.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();tab===&quot;topics&quot;?selectTopic(c.dataset.d):tab===&quot;eco&quot;?selectEcoTopic(c.dataset.d):selectTopicScholars(c.dataset.d);}));
+  detail.querySelectorAll(&quot;.chip.click[data-f]&quot;).forEach(c=>c.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();selectFaculty(c.dataset.f);}));
+  detail.querySelectorAll(&quot;.lens&quot;).forEach(b=>b.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();selectLens(b.dataset.lens);}));
+  detail.querySelectorAll(&quot;.tg&quot;).forEach(b=>b.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();edgeMode=b.dataset.m;applyNetMode();const s=document.querySelector(&quot;.fnode.sel&quot;);s?selectFaculty(s.dataset.f):resetNetwork();}));
+  const r=el(&quot;reset2&quot;);if(r)r.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();resetTab();});
+}
+function resetTab(){tab===&quot;topics&quot;?resetTopics():tab===&quot;eco&quot;?resetEco():tab===&quot;scholars&quot;?resetScholars():resetNetwork();}
+
+// Tab 1 topics
+function resetTopics(){clearHi();
+  detail.innerHTML=`<p class=&quot;kick&quot;>The frame</p><h2>Three outcomes, one system</h2>
+    <p class=&quot;role&quot;>Child welfare policy measures whether children are <b>safe</b>, whether they reach <b>permanency</b>, and how they are <b>doing</b>. HORIZONS keeps that triad, opens wellbeing into ten domains, and adds <b>system and equity</b>. Pick a topic for what it holds and research angles.</p>
+    <div style=&quot;display:flex;gap:14px;flex-wrap:wrap;margin-top:12px&quot;>${Object.values(AREAS).map(a=>`<span style=&quot;font-size:12.5px;color:${a.color}&quot;>&amp;#9679; ${a.label}</span>`).join(&quot;&quot;)}</div>`;}
+function selectTopic(tid){clearHi();const tp=TOPICS[tid],area=tpos[tid].area,a=AREAS[area];
+  document.querySelectorAll(&quot;#nodes .dnode&quot;).forEach(n=>{if(n.dataset.d===tid)n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.arealbl&quot;).forEach(n=>{if(n.dataset.aid!==area)n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.tp&quot;).forEach(b=>{if(b.dataset.d===tid)b.classList.add(&quot;active&quot;);});
+  detail.innerHTML=`<p class=&quot;kick&quot; style=&quot;color:${a.color}&quot;>${a.label} · topic</p><h2>${tp.l1} ${tp.l2}</h2><p class=&quot;role&quot;>${tp.desc}</p>
+    <p class=&quot;kick&quot; style=&quot;margin-top:10px&quot;>Research angles</p><ul class=&quot;angles&quot; style=&quot;--ac:${a.color}&quot;>${tp.angles.map(y=>`<li>${y}</li>`).join(&quot;&quot;)}</ul>
+    <button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Back to overview</button>`;wire();}
+
+// Tab 2 ecosystem
+function resetEco(){clearHi();
+  detail.innerHTML=`<p class=&quot;kick&quot;>Ecosystem</p><h2>Disciplines meet topics</h2>
+    <p class=&quot;role&quot;>The inner ring is the seventeen topics; the outer ring is the nine disciplines, colored by cluster. Threads show which topics each scholar feeds. A dashed ring marks the methodology and big data backbone, which reaches every topic. Click a name, a topic, or a lens.</p>
+    <button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Reset view</button>`;wire();}
+function selectEcoTopic(tid){clearHi();const tp=TOPICS[tid],area=etpos[tid].area,a=AREAS[area];
+  const on=fids.filter(f=>FAC[f].d.includes(tid)),bb=SPINE.filter(f=>!FAC[f].d.includes(tid)),all=new Set([...on,...bb]);
+  document.querySelectorAll(&quot;#ecoTopics .dnode&quot;).forEach(n=>{if(n.dataset.d===tid)n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.fnode&quot;).forEach(n=>{if(all.has(n.dataset.f))n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.ecoedge&quot;).forEach(e=>{if(e.dataset.d===tid&amp;&amp;all.has(e.dataset.f))e.classList.add(&quot;hot&quot;);else e.classList.add(&quot;mute&quot;);});
+  const clSet=new Set([...all].map(f=>FAC[f].cl));document.querySelectorAll(&quot;.clabel&quot;).forEach(l=>{if(!clSet.has(l.dataset.cid))l.classList.add(&quot;mute&quot;);});
+  const sC=on.length?on.map(f=>fChip(f)).join(&quot;&quot;):`<span class=&quot;role&quot; style=&quot;color:var(--ink-dim)&quot;>No one yet. A recruiting frontier.</span>`;const bC=bb.map(f=>fChip(f)).join(&quot;&quot;);
+  detail.innerHTML=`<p class=&quot;kick&quot; style=&quot;color:${a.color}&quot;>${a.label} · topic</p><h2>${tp.l1} ${tp.l2}</h2><p class=&quot;role&quot;>${tp.desc}</p>
+    <p class=&quot;kick&quot; style=&quot;margin-top:8px&quot;>Topic scholars (${on.length})</p><div class=&quot;chips&quot;>${sC}</div>
+    <p class=&quot;kick&quot; style=&quot;margin-top:12px&quot;>Analytic backbone available here</p><div class=&quot;chips&quot;>${bC}</div>
+    <button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Reset view</button>`;wire();}
+
+// Tab 3 scholars
+function resetScholars(){clearHi();
+  detail.innerHTML=`<p class=&quot;kick&quot;>Scholars on the field</p><h2>Who sits where, and who connects</h2>
+    <p class=&quot;role&quot;>Each dot is a colleague placed near the topics they study, colored by discipline. Faint teal lines are the strong interdisciplinary bridges, cross-discipline pairs who share two or more topics. Click a name for all their ties, a topic for who works on it, or a lens for a theme.</p>
+    <button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Reset view</button>`;wire();}
+function selectTopicScholars(tid){clearHi();const tp=TOPICS[tid],area=tpos[tid].area,a=AREAS[area];const on=fids.filter(f=>FAC[f].d.includes(tid));
+  document.querySelectorAll(&quot;#nodes .dnode&quot;).forEach(n=>{if(n.dataset.d===tid)n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.fnode&quot;).forEach(n=>{if(on.includes(n.dataset.f))n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.fedge&quot;).forEach(e=>{if(e.dataset.d===tid)e.classList.add(&quot;show&quot;);});
+  document.querySelectorAll(&quot;.stie&quot;).forEach(e=>{const inc=on.includes(e.dataset.a)&amp;&amp;on.includes(e.dataset.b);e.classList.toggle(&quot;hot&quot;,inc);e.classList.toggle(&quot;dim&quot;,!inc);e.classList.remove(&quot;base&quot;);});
+  document.querySelectorAll(&quot;.arealbl&quot;).forEach(n=>{if(n.dataset.aid!==area)n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.tp&quot;).forEach(b=>{if(b.dataset.d===tid)b.classList.add(&quot;active&quot;);});
+  const chips=on.length?on.map(f=>fChip(f)).join(&quot;&quot;):`<span class=&quot;role&quot; style=&quot;color:var(--ink-dim)&quot;>No one yet. A recruiting frontier.</span>`;
+  detail.innerHTML=`<p class=&quot;kick&quot; style=&quot;color:${a.color}&quot;>${a.label} · topic</p><h2>${tp.l1} ${tp.l2}</h2><p class=&quot;role&quot;>${tp.desc}</p>
+    <p class=&quot;kick&quot; style=&quot;margin-top:8px&quot;>Scholars on this topic (${on.length})</p><div class=&quot;chips&quot;>${chips}</div>
+    <button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Reset view</button>`;wire();}
+
+// faculty dispatch
+function selectFaculty(fid){if(tab===&quot;network&quot;)return selectFacultyNet(fid);if(tab===&quot;eco&quot;)return selectFacultyEco(fid);return selectFacultyScholars(fid);}
+function selectFacultyScholars(fid){clearHi();const f=FAC[fid],set=new Set(f.d),myties=tieOf[fid],conn=new Set(myties.map(t=>t.o));
+  document.querySelectorAll(&quot;.fnode&quot;).forEach(n=>{const id=n.dataset.f;if(id===fid)n.classList.add(&quot;sel&quot;);else if(!conn.has(id))n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;#nodes .dnode&quot;).forEach(n=>{if(set.has(n.dataset.d))n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.fedge&quot;).forEach(e=>{if(e.dataset.f===fid)e.classList.add(&quot;show&quot;);});
+  document.querySelectorAll(&quot;.stie&quot;).forEach(e=>{const inc=e.dataset.a===fid||e.dataset.b===fid;e.classList.toggle(&quot;hot&quot;,inc);e.classList.toggle(&quot;dim&quot;,!inc);e.classList.remove(&quot;base&quot;);});
+  document.querySelectorAll(&quot;.arealbl&quot;).forEach(n=>n.classList.add(&quot;mute&quot;));
+  const cross=myties.filter(t=>t.cross).sort((a,b)=>b.shared.length-a.shared.length),same=myties.filter(t=>!t.cross);
+  const crossChips=cross.map(t=>fChip(t.o,t.shared.map(s=>TOPICS[s].l1).join(&quot;, &quot;))).join(&quot;&quot;)||`<span class=&quot;role&quot; style=&quot;color:var(--ink-dim)&quot;>none</span>`;
+  const sameChips=same.map(t=>fChip(t.o,t.shared.map(s=>TOPICS[s].l1).join(&quot;, &quot;))).join(&quot;&quot;)||`<span class=&quot;role&quot; style=&quot;color:var(--ink-dim)&quot;>none</span>`;
+  const spineLine=f.spine?`<p class=&quot;note&quot;>Backbone: methods and big data reaching every topic.</p>`:&quot;&quot;;
+  detail.innerHTML=`<p class=&quot;kick&quot; style=&quot;color:${CLUSTERS[f.cl].color}&quot;>Cluster ${f.cl} · ${CLUSTERS[f.cl].name}</p><h2>${f.name}</h2><p class=&quot;role&quot;>${f.role}</p>${spineLine}
+    <p class=&quot;kick&quot; style=&quot;margin-top:8px&quot;>Topics you feed</p><div class=&quot;chips&quot;>${f.d.map(tChip).join(&quot;&quot;)}</div>
+    <p class=&quot;kick&quot; style=&quot;margin-top:12px&quot;>Interdisciplinary ties (${cross.length})</p><div class=&quot;chips&quot;>${crossChips}</div>
+    <p class=&quot;kick&quot; style=&quot;margin-top:12px&quot;>Within your discipline (${same.length})</p><div class=&quot;chips&quot;>${sameChips}</div>
+    <button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Reset view</button>`;wire();}
+function selectFacultyEco(fid){clearHi();const f=FAC[fid],mine=f.spine?new Set(Object.keys(TOPICS)):new Set(f.d),neigh=new Set(tieOf[fid].map(t=>t.o));
+  document.querySelectorAll(&quot;.fnode&quot;).forEach(n=>{const id=n.dataset.f;if(id===fid)n.classList.add(&quot;sel&quot;);else if(!neigh.has(id))n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;#ecoTopics .dnode&quot;).forEach(n=>{if(mine.has(n.dataset.d))n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.ecoedge&quot;).forEach(e=>{if(e.dataset.f===fid)e.classList.add(&quot;hot&quot;);else e.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.clabel&quot;).forEach(l=>{if(l.dataset.cid!==f.cl)l.classList.add(&quot;mute&quot;);});
+  const collabs=[...neigh].sort((a,b)=>FAC[a].name.localeCompare(FAC[b].name)).map(f=>fChip(f)).join(&quot;&quot;);
+  const spineLine=f.spine?`<p class=&quot;note&quot;>Backbone: reaches every topic. Emphasis below.</p>`:&quot;&quot;;
+  detail.innerHTML=`<p class=&quot;kick&quot; style=&quot;color:${CLUSTERS[f.cl].color}&quot;>Cluster ${f.cl} · ${CLUSTERS[f.cl].name}</p><h2>${f.name}</h2><p class=&quot;role&quot;>${f.role}</p>${spineLine}
+    <p class=&quot;kick&quot; style=&quot;margin-top:8px&quot;>${f.spine?&quot;Primary topics&quot;:&quot;Topics you feed&quot;}</p><div class=&quot;chips&quot;>${f.d.map(tChip).join(&quot;&quot;)}</div>
+    <p class=&quot;kick&quot; style=&quot;margin-top:12px&quot;>Scholars you share a topic with (${neigh.size})</p><div class=&quot;chips&quot;>${collabs}</div>
+    <button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Reset view</button>`;wire();}
+
+// lens (scholars or eco)
+function selectLens(id){clearHi();const l=LENSES[id],fs=new Set(l.faculty),ds=new Set(l.domains);
+  document.querySelector(`.lens[data-lens=&quot;${id}&quot;]`)?.classList.add(&quot;active&quot;);
+  document.querySelectorAll(&quot;.fnode&quot;).forEach(n=>{if(fs.has(n.dataset.f))n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+  if(tab===&quot;eco&quot;){
+    document.querySelectorAll(&quot;#ecoTopics .dnode&quot;).forEach(n=>{if(ds.has(n.dataset.d))n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+    document.querySelectorAll(&quot;.ecoedge&quot;).forEach(e=>{if(fs.has(e.dataset.f)&amp;&amp;ds.has(e.dataset.d))e.classList.add(&quot;hot&quot;);else e.classList.add(&quot;mute&quot;);});
+    document.querySelectorAll(&quot;.clabel&quot;).forEach(x=>{if(!new Set(l.faculty.map(f=>FAC[f].cl)).has(x.dataset.cid))x.classList.add(&quot;mute&quot;);});
+  } else {
+    document.querySelectorAll(&quot;#nodes .dnode&quot;).forEach(n=>{if(ds.has(n.dataset.d))n.classList.add(&quot;sel&quot;);else n.classList.add(&quot;mute&quot;);});
+    document.querySelectorAll(&quot;.fedge&quot;).forEach(e=>{if(fs.has(e.dataset.f)&amp;&amp;ds.has(e.dataset.d))e.classList.add(&quot;show&quot;);});
+    document.querySelectorAll(&quot;.stie&quot;).forEach(e=>{const inc=fs.has(e.dataset.a)&amp;&amp;fs.has(e.dataset.b);e.classList.toggle(&quot;hot&quot;,inc);e.classList.toggle(&quot;dim&quot;,!inc);e.classList.remove(&quot;base&quot;);});
+    document.querySelectorAll(&quot;.arealbl&quot;).forEach(n=>n.classList.add(&quot;mute&quot;));
+  }
+  detail.innerHTML=`<p class=&quot;kick&quot;>Lens</p><h2>${l.name}</h2>
+    <p class=&quot;kick&quot; style=&quot;margin-top:6px&quot;>Topics</p><div class=&quot;chips&quot;>${l.domains.map(tChip).join(&quot;&quot;)}</div>
+    <p class=&quot;kick&quot; style=&quot;margin-top:12px&quot;>Who it gathers (${l.faculty.length})</p><div class=&quot;chips&quot;>${l.faculty.map(f=>fChip(f)).join(&quot;&quot;)}</div>
+    <button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Reset view</button>`;wire();}
+
+// Tab 4 network
+function applyNetMode(){document.querySelectorAll(&quot;.net&quot;).forEach(e=>{const t=e.dataset.type;e.classList.toggle(&quot;hide&quot;,tab!==&quot;network&quot;||(edgeMode===&quot;co&quot;&amp;&amp;t===&quot;aff&quot;)||(edgeMode===&quot;aff&quot;&amp;&amp;t===&quot;co&quot;));});}
+function nToggles(){return `<div class=&quot;toggle&quot;><button class=&quot;tg ${edgeMode==='both'?'on':''}&quot; data-m=&quot;both&quot;>Both</button><button class=&quot;tg ${edgeMode==='co'?'on':''}&quot; data-m=&quot;co&quot;>Co-authorship</button><button class=&quot;tg ${edgeMode==='aff'?'on':''}&quot; data-m=&quot;aff&quot;>Topic affinity</button></div>`;}
+function resetNetwork(){clearHi();applyNetMode();
+  detail.innerHTML=`<p class=&quot;kick&quot;>Scholarly network</p><h2>Two kinds of tie</h2>
+    <p class=&quot;role&quot;><span style=&quot;color:var(--co)&quot;>Gold</span> lines are confirmed co-authorship, the real bridges. Dashed lines are shared research keywords. Dot size is Google Scholar citations; a dashed outline means no public total was found. Totals are approximate, mid 2026.</p>
+    ${nToggles()}<button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Reset view</button>`;wire();}
+function selectFacultyNet(fid){clearHi();applyNetMode();const f=FAC[fid],neigh=sadj[fid];
+  document.querySelectorAll(&quot;.fnode&quot;).forEach(n=>{const id=n.dataset.f;if(id===fid)n.classList.add(&quot;sel&quot;);else if(!neigh.has(id))n.classList.add(&quot;mute&quot;);});
+  document.querySelectorAll(&quot;.net&quot;).forEach(e=>{const inc=e.dataset.a===fid||e.dataset.b===fid;e.classList.toggle(&quot;hot&quot;,inc);e.classList.toggle(&quot;dim&quot;,!inc);});
+  document.querySelectorAll(&quot;.clabel&quot;).forEach(l=>{if(l.dataset.cid!==f.cl)l.classList.add(&quot;mute&quot;);});
+  const co=COAUTH.filter(e=>e.a===fid||e.b===fid).map(e=>e.a===fid?e.b:e.a);
+  const coC=co.map(f=>fChip(f)).join(&quot;&quot;)||`<span class=&quot;chip&quot;>none recorded in the group</span>`;
+  const affN=[...neigh].filter(n=>!co.includes(n)).sort((a,b)=>FAC[a].name.localeCompare(FAC[b].name)).map(f=>fChip(f)).join(&quot;&quot;);
+  const intC=f.interests.map(i=>`<span class=&quot;chip&quot;>${i}</span>`).join(&quot;&quot;);
+  const cite=f.cites==null?&quot;Google Scholar total not located&quot;:`~${f.cites.toLocaleString()} citations (Google Scholar, approx.)`;
+  const link=f.url?` · <a class=&quot;scholar&quot; href=&quot;https://scholar.google.com/citations?user=${f.url}&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Scholar profile</a>`:&quot;&quot;;
+  detail.innerHTML=`<p class=&quot;kick&quot; style=&quot;color:${CLUSTERS[f.cl].color}&quot;>Cluster ${f.cl} · ${CLUSTERS[f.cl].name}</p><h2>${f.name}</h2><p class=&quot;cites&quot;>${cite}${link}</p>
+    <p class=&quot;kick&quot;>Research keywords</p><div class=&quot;chips&quot;>${intC}</div>
+    <p class=&quot;kick&quot; style=&quot;margin-top:12px&quot;>Co-authors in the group</p><div class=&quot;chips&quot;>${coC}</div>
+    <p class=&quot;kick&quot; style=&quot;margin-top:12px&quot;>Keyword neighbors</p><div class=&quot;chips&quot;>${affN}</div>
+    <p class=&quot;note&quot; style=&quot;margin-top:10px&quot;>Frequent external co-authors: ${f.coauthors.length?f.coauthors.join(&quot;, &quot;):&quot;not listed&quot;}.</p>
+    ${nToggles()}<button class=&quot;btn-reset&quot; id=&quot;reset2&quot;>Reset view</button>`;wire();}
+
+// side
+function buildSide(){const box=el(&quot;sideExtra&quot;);
+  if(tab===&quot;topics&quot;){box.innerHTML=`<div class=&quot;card&quot;><p class=&quot;kick&quot;>Topics by outcome area</p><div class=&quot;areas&quot; id=&quot;areas&quot;></div></div>`;
+    const ab=el(&quot;areas&quot;);Object.entries(AREAS).forEach(([aid,a])=>{const d=document.createElement(&quot;div&quot;);d.className=&quot;area&quot;;d.innerHTML=`<h3 style=&quot;color:${a.color}&quot;>${a.label}</h3><p>${a.blurb}</p>`;
+      a.topics.forEach(tid=>{const tp=TOPICS[tid];const b=document.createElement(&quot;button&quot;);b.className=&quot;tp&quot;;b.dataset.d=tid;b.innerHTML=`<span class=&quot;tdot&quot; style=&quot;background:${a.color}&quot;></span><span class=&quot;tn&quot;>${tp.l1} ${tp.l2}</span><span class=&quot;cnt&quot;>${cover[tid]}</span>`;b.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();selectTopic(tid);});d.appendChild(b);});ab.appendChild(d);});
+  } else if(tab===&quot;eco&quot;||tab===&quot;scholars&quot;){
+    const tip = tab===&quot;eco&quot; ? &quot;A dashed ring marks the methodology and big data backbone, available to every topic.&quot; : &quot;Teal lines are interdisciplinary ties: two scholars who study a shared topic across different disciplines.&quot;;
+    box.innerHTML=`<div class=&quot;card&quot;><p class=&quot;kick&quot;>Enter through a lens</p><div class=&quot;lens-row&quot; id=&quot;lenses&quot;></div></div>
+      <div class=&quot;card&quot;><p class=&quot;kick&quot;>Discipline clusters</p><div class=&quot;legend&quot; id=&quot;legend&quot;></div><p class=&quot;note&quot;>${tip}</p></div>`;
+    const lr=el(&quot;lenses&quot;);Object.entries(LENSES).forEach(([id,l])=>{const b=document.createElement(&quot;button&quot;);b.className=&quot;lens&quot;;b.dataset.lens=id;b.textContent=l.name;b.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();selectLens(id);});lr.appendChild(b);});
+    fillLegend();
+  } else {
+    box.innerHTML=`<div class=&quot;card&quot;><p class=&quot;kick&quot;>Confirmed co-authorship</p><div class=&quot;chips&quot;><span class=&quot;chip click&quot; data-f=&quot;ahn&quot;>Ahn &amp;harr; Chattah</span><span class=&quot;chip click&quot; data-f=&quot;chuan&quot;>Chuan &amp;harr; Tsai</span></div>
+      <p class=&quot;note&quot;>Only two co-authorship ties exist among the seventeen, both crossing disciplines. The seams to build on.</p></div>
+      <div class=&quot;card&quot;><p class=&quot;kick&quot;>Discipline clusters</p><div class=&quot;legend&quot; id=&quot;legend&quot;></div></div>`;
+    el(&quot;sideExtra&quot;).querySelectorAll(&quot;.chip.click&quot;).forEach(c=>c.addEventListener(&quot;click&quot;,e=>{e.stopPropagation();selectFaculty(c.dataset.f);}));
+    fillLegend();
+  }
+}
+function fillLegend(){const lg=el(&quot;legend&quot;);if(!lg)return;Object.entries(CLUSTERS).forEach(([cid,c])=>{const m=Object.values(FAC).filter(f=>f.cl===cid).map(f=>f.last).join(&quot;, &quot;);const row=document.createElement(&quot;div&quot;);row.className=&quot;lg&quot;;row.innerHTML=`<span class=&quot;sw&quot; style=&quot;background:${c.color}&quot;></span><span><b style=&quot;color:${c.color};font-weight:600&quot;>${cid}</b> ${c.name} · ${m}</span>`;lg.appendChild(row);});}
+
+// tabs
+function setTab(v){tab=v;
+  el(&quot;btn-topics&quot;).classList.toggle(&quot;on&quot;,v===&quot;topics&quot;);el(&quot;btn-eco&quot;).classList.toggle(&quot;on&quot;,v===&quot;eco&quot;);el(&quot;btn-scholars&quot;).classList.toggle(&quot;on&quot;,v===&quot;scholars&quot;);el(&quot;btn-network&quot;).classList.toggle(&quot;on&quot;,v===&quot;network&quot;);
+  const topics=v===&quot;topics&quot;,eco=v===&quot;eco&quot;,scholars=v===&quot;scholars&quot;,network=v===&quot;network&quot;;
+  el(&quot;bands&quot;).classList.toggle(&quot;hide&quot;,eco||network);
+  el(&quot;nodes&quot;).classList.toggle(&quot;hide&quot;,eco||network);
+  el(&quot;ecoTopics&quot;).classList.toggle(&quot;hide&quot;,!eco);
+  el(&quot;arealbls&quot;).classList.toggle(&quot;hide&quot;,!topics);
+  el(&quot;clusters&quot;).classList.toggle(&quot;hide&quot;,!(eco||network));
+  el(&quot;fnodes&quot;).classList.toggle(&quot;hide&quot;,topics);
+  el(&quot;fedges&quot;).classList.toggle(&quot;hide&quot;,!scholars);
+  el(&quot;sties&quot;).classList.toggle(&quot;hide&quot;,!scholars);
+  el(&quot;ecoEdges&quot;).classList.toggle(&quot;hide&quot;,!eco);
+  el(&quot;net&quot;).classList.toggle(&quot;hide&quot;,!network);
+  ctT.classList.toggle(&quot;hide&quot;,network);ctN.classList.toggle(&quot;hide&quot;,!network);
+  if(!topics)placeFaculty(network?&quot;network&quot;:eco?&quot;ecosystem&quot;:&quot;scholars&quot;);
+  el(&quot;thesis&quot;).innerHTML = topics
+    ? &quot;The field organizes around three outcomes: <b>safety</b>, <b>permanency</b>, and <b>wellbeing</b>, plus the <b>system and equity</b> work around them. Seventeen topics in all.&quot;
+    : eco
+    ? &quot;The two-ring ecosystem: topics on the inside, the nine disciplines on the outside, joined by threads. Methodology and big data scholars carry a dashed ring because they reach every topic.&quot;
+    : scholars
+    ? &quot;The same wheel, with your colleagues placed near the topics they study and joined by their <b>interdisciplinary ties</b>: shared topics across different disciplines.&quot;
+    : &quot;The same people, now sized by Google Scholar citations and joined by what they have published: gold for co-authorship, dashed for shared keywords.&quot;;
+  el(&quot;howto&quot;).innerHTML = topics
+    ? &quot;<b>Click a topic</b> for what it covers and research angles.&quot;
+    : eco
+    ? &quot;<b>Click a name</b> for the topics they feed, <b>a topic</b> for who converges there, or <b>a lens</b> for a theme.&quot;
+    : scholars
+    ? &quot;<b>Click a name</b> for all their ties, <b>a topic</b> for who works on it, or <b>a lens</b> for a theme.&quot;
+    : &quot;<b>Click a name</b> for citations, keywords, and co-authors. Toggle the tie types.&quot;;
+  buildSide();resetTab();
+}
+el(&quot;btn-topics&quot;).addEventListener(&quot;click&quot;,()=>setTab(&quot;topics&quot;));
+el(&quot;btn-eco&quot;).addEventListener(&quot;click&quot;,()=>setTab(&quot;eco&quot;));
+el(&quot;btn-scholars&quot;).addEventListener(&quot;click&quot;,()=>setTab(&quot;scholars&quot;));
+el(&quot;btn-network&quot;).addEventListener(&quot;click&quot;,()=>setTab(&quot;network&quot;));
+el(&quot;map&quot;).addEventListener(&quot;click&quot;,()=>resetTab());
+document.body.addEventListener(&quot;click&quot;,e=>{if(!e.target.closest(&quot;.panel&quot;)&amp;&amp;!e.target.closest(&quot;.stage&quot;)&amp;&amp;!e.target.closest(&quot;header&quot;))resetTab();});
+
+setTab(&quot;topics&quot;);
+window.addEventListener(&quot;load&quot;,()=>{if(window.matchMedia(&quot;(prefers-reduced-motion:reduce)&quot;).matches)return;
+  setTimeout(()=>selectTopic(&quot;connection&quot;),400);setTimeout(()=>resetTopics(),2000);});
+</script>
+</body>
+</html>
+" title="HORIZONS interactive ecosystem map" loading="lazy"></iframe>
+    </div>
+    <div class="maplinks">
+      <a href="horizons-ecosystem.html" target="_blank" rel="noopener">Open the full map ↗</a>
+      <a href="child-welfare-topic-map.html" target="_blank" rel="noopener">Topic landscape ↗</a>
+      <a href="horizons-priority-ballot.html" target="_blank" rel="noopener">Priority activity ↗</a>
+    </div>
+  </div>
+</section>
+
+<section id="members">
+  <div class="wrap">
+    <p class="eyebrow">Members</p>
+    <h2 class="sec">Faculty &amp; <em>students</em></h2>
+    <p class="lead">Seventeen faculty across nine disciplinary clusters. Color marks the cluster.</p>
+    <div class="grid" id="facultyGrid"></div>
+
+    <h3 class="subhead">Students</h3>
+    <p class="muted" id="studentsNote"></p>
+    <div class="grid" id="studentGrid"></div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <p class="eyebrow">Publications</p>
+    <h2 class="sec">Selected <em>work</em></h2>
+    <p class="lead" id="pubNote"></p>
+    <div class="publist" id="pubList"></div>
+  </div>
+</section>
+
+<section id="events">
+  <div class="wrap">
+    <p class="eyebrow">Events</p>
+    <h2 class="sec">Convenings &amp; <em>conferences</em></h2>
+    <p class="lead" id="evNote"></p>
+    <div class="events" id="eventGrid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand2"><em>HORIZONS</em></div>
+        <p class="fine">Foster Care and Aged Out Youth Wellbeing Initiative. Responsible Data Analytics Hub, School of Education and Human Development, University of Miami.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <a href="#vision">Vision &amp; mission</a>
+        <a href="#about">About</a>
+        <a href="horizons-ecosystem.html">Ecosystem map</a>
+        <a href="#members">Members</a>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <a href="#">Soyeon Ahn, Initiative Lead</a>
+        <a href="#">Responsible Data Analytics Hub</a>
+        <a href="#">University of Miami, SEHD</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   EDIT YOUR CONTENT HERE. Everything below renders the Members, Publications,
+   and Events sections. Change the arrays and the page updates. No build step.
+   ========================================================================= */
+
+const CLUSTERS = {
+  A:{name:"Methodology & Analytics",color:"#4FD1C5"}, B:{name:"Social & Developmental",color:"#F0898B"},
+  C:{name:"Education & Workforce",color:"#88CE7C"}, D:{name:"Health, Body & Kinesiology",color:"#E96A6A"},
+  E:{name:"Spatial Environment",color:"#7FB3F0"}, F:{name:"Technology & HCI",color:"#B79BE6"},
+  G:{name:"Law, Policy & Governance",color:"#E6B24A"}, H:{name:"Economics & Finance",color:"#E8935A"},
+  I:{name:"Communications & Humanities",color:"#E689C0"},
+};
+
+// FACULTY  ── edit names, roles, cluster (A–I), scholar id, lead/spine flags
+const FACULTY = [
+  {name:"Soyeon Ahn", cl:"A", lead:true, spine:true, role:"Meta-analysis, measurement, and AI for social good.", sch:"Q-nHiFMAAAAJ"},
+  {name:"Yusuf Kara", cl:"A", spine:true, role:"Quantitative methods, Bayesian estimation, reading assessment.", sch:"L_EXwkkAAAAJ"},
+  {name:"Rui Guo", cl:"A", spine:true, role:"Research methods and program evaluation."},
+  {name:"Rebecca Shearer", cl:"B", role:"Early childhood social-emotional development and prevention.", sch:"s1S2AdUAAAAJ"},
+  {name:"Laura Kohn-Wood", cl:"B", role:"Mental health disparities, racial identity, community psychology."},
+  {name:"Samuel Skidmore", cl:"B", role:"Counseling and mental health; caregiver support."},
+  {name:"Ellenmarie McPhillip", cl:"C", role:"Teaching, literacy, and learning."},
+  {name:"Michellina Witte", cl:"D", role:"Nutrition and health; physical and nutritional wellbeing."},
+  {name:"Youngho Park", cl:"D", role:"Kinesiology and sport sciences; sport analytics and big data."},
+  {name:"Germane Barnes", cl:"E", role:"Architecture and identity; housing, belonging, independent living design."},
+  {name:"Ching-Hua Chuan", cl:"F", spine:true, role:"Responsible AI and human-centered computing; the chatbot and dashboard.", sch:"LnzPb80AAAAJ"},
+  {name:"Kele Stewart", cl:"G", role:"Child welfare law, children's rights, family regulation critique."},
+  {name:"Joseph Johnson", cl:"H", spine:true, role:"Business and big data; financial capability and analytics."},
+  {name:"Eduardo Santiago", cl:"H", role:"Economics and finance; financial capability and the economics of transition."},
+  {name:"Bruce Baker", cl:"H", role:"School finance and cost analysis; the cost and ROI argument.", sch:"0NQWga8AAAAJ"},
+  {name:"Wan-Hsiu (Sunny) Tsai", cl:"I", role:"Strategic and health communication; narrative and public support.", sch:"X507cE0AAAAJ"},
+  {name:"Juan Chattah", cl:"I", role:"Music cognition and the arts; meaning, emotion, identity.", sch:"fdOEVt0AAAAJ"},
+];
+
+// STUDENTS  ── add your students here (name, program, role)
+const STUDENTS_NOTE = "Student roster in progress. Add names, programs, and roles in the STUDENTS list.";
+const STUDENTS = [
+  {name:"Student name", program:"Research, Measurement & Evaluation", role:"Doctoral student"},
+  {name:"Student name", program:"Counseling Psychology", role:"Doctoral student"},
+  {name:"Student name", program:"Teaching & Learning", role:"Graduate research assistant"},
+];
+
+// PUBLICATIONS  ── replace with the initiative's publications
+const PUB_NOTE = "A running list of the initiative's work. Replace the placeholders below with real citations.";
+const PUBLICATIONS = [
+  {year:"2026", authors:"Author, A., & Author, B.", title:"Title of a HORIZONS study goes here.", venue:"Journal Name, 12(3), 100–118."},
+  {year:"2025", authors:"Author, C., Author, D., & Author, E.", title:"Another representative publication title.", venue:"Journal Name, 8(1), 22–40."},
+  {year:"2025", authors:"Author, F.", title:"A report, chapter, or working paper title.", venue:"Publisher or series."},
+];
+
+// EVENTS  ── add convenings, conferences, talks
+const EV_NOTE = "Upcoming and past gatherings. Edit the EVENTS list to add or update.";
+const EVENTS = [
+  {date:"Fall 2026 · TBD", title:"HORIZONS Inaugural Convening", where:"University of Miami", desc:"A first gathering of the initiative's researchers and community partners to set shared priorities."},
+  {date:"TBD", title:"Foster Care Research Symposium", where:"Coral Gables, FL", desc:"A day of talks and posters on foster care and aging-out research across disciplines."},
+];
+
+/* ---------- render ---------- */
+function esc(s){return String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));}
+const fg=document.getElementById("facultyGrid");
+FACULTY.forEach(f=>{const c=CLUSTERS[f.cl];const d=document.createElement("div");d.className="mcard";d.style.setProperty("--c",c.color);
+  const badges=(f.lead?'<span class="badge lead">Lead</span>':"")+(f.spine?'<span class="badge">Backbone</span>':"");
+  const sch=f.sch?`<a class="sch" href="https://scholar.google.com/citations?user=${esc(f.sch)}" target="_blank" rel="noopener">Scholar ↗</a>`:"";
+  d.innerHTML=`<div class="clabel">${f.cl} · ${esc(c.name)}</div><h3>${esc(f.name)}</h3><p class="role">${esc(f.role)}</p><div class="meta">${badges}${sch}</div>`;
+  fg.appendChild(d);});
+
+document.getElementById("studentsNote").textContent=STUDENTS_NOTE;
+const sg=document.getElementById("studentGrid");
+STUDENTS.forEach(s=>{const d=document.createElement("div");d.className="mcard";d.style.setProperty("--c","#8a93a8");
+  d.innerHTML=`<div class="clabel" style="color:#8a93a8">${esc(s.program||"")}</div><h3>${esc(s.name)}</h3><p class="role">${esc(s.role||"")}</p>`;
+  sg.appendChild(d);});
+
+document.getElementById("pubNote").textContent=PUB_NOTE;
+const pl=document.getElementById("pubList");
+PUBLICATIONS.forEach(p=>{const d=document.createElement("div");d.className="pub";
+  d.innerHTML=`<div class="yr">${esc(p.year)}</div><div class="body">${esc(p.authors)} <b>${esc(p.title)}</b> ${esc(p.venue||"")}</div>`;
+  pl.appendChild(d);});
+
+document.getElementById("evNote").textContent=EV_NOTE;
+const eg=document.getElementById("eventGrid");
+EVENTS.forEach(e=>{const d=document.createElement("div");d.className="event";
+  d.innerHTML=`<div class="date">${esc(e.date)}</div><h3>${esc(e.title)}</h3><div class="where">${esc(e.where||"")}</div><p>${esc(e.desc||"")}</p>`;
+  eg.appendChild(d);});
+
+/* nav: close mobile menu on click, active-section highlight */
+const navEl=document.getElementById("nav");
+navEl.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>navEl.classList.remove("open")));
+const links=[...navEl.querySelectorAll('a[href^="#"]')];
+const secs=links.map(a=>document.querySelector(a.getAttribute("href"))).filter(Boolean);
+if("IntersectionObserver" in window){
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){
+    const id="#"+en.target.id;links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")===id));}});},{rootMargin:"-45% 0px -50% 0px"});
+  secs.forEach(s=>io.observe(s));
+}
+/* subtle star field in hero */
+(function(){const g=document.querySelector(".stars g");if(!g)return;let s="";for(let i=0;i<70;i++){const x=Math.random()*1200,y=Math.random()*400,r=Math.random()*1.2+0.2,o=Math.random()*0.5+0.15;s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" opacity="${o.toFixed(2)}"/>`;}g.innerHTML=s;})();
+</script>
+</body>
+</html>
